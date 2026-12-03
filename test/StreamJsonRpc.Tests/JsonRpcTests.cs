@@ -2710,8 +2710,8 @@ public abstract partial class JsonRpcTests : TestBase
     {
         var streams = FullDuplexStream.CreatePair();
         var server = new EnumerableDependentDisposableServer();
-        var serverRpc = new JsonRpc(streams.Item2);
-        var clientRpc = new JsonRpc(streams.Item1);
+        var serverRpc = new JsonRpc(CreateAnyHandler(streams.Item2));
+        var clientRpc = new JsonRpc(CreateAnyHandler(streams.Item1));
         serverRpc.AddLocalRpcTarget(server, new JsonRpcTargetOptions { DisposeOnDisconnect = true });
         serverRpc.StartListening();
         clientRpc.StartListening();
@@ -2729,8 +2729,8 @@ public abstract partial class JsonRpcTests : TestBase
     {
         var streams = FullDuplexStream.CreatePair();
         var server = new TargetDependentEnumerableServer();
-        var serverRpc = new JsonRpc(streams.Item2);
-        var clientRpc = new JsonRpc(streams.Item1);
+        var serverRpc = new JsonRpc(CreateAnyHandler(streams.Item2));
+        var clientRpc = new JsonRpc(CreateAnyHandler(streams.Item1));
         serverRpc.AddLocalRpcTarget(server, new JsonRpcTargetOptions { DisposeOnDisconnect = true });
         serverRpc.StartListening();
         clientRpc.StartListening();
@@ -2751,8 +2751,8 @@ public abstract partial class JsonRpcTests : TestBase
         var enumeratorDisposed = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
         var firstTarget = new EnumeratorDependentTarget(enumeratorDisposed.Task);
         var secondTarget = new TargetDependentEnumerableServer(enumeratorDisposed);
-        var serverRpc = new JsonRpc(streams.Item2);
-        var clientRpc = new JsonRpc(streams.Item1);
+        var serverRpc = new JsonRpc(CreateAnyHandler(streams.Item2));
+        var clientRpc = new JsonRpc(CreateAnyHandler(streams.Item1));
         serverRpc.AddLocalRpcTarget(firstTarget, new JsonRpcTargetOptions { DisposeOnDisconnect = true });
         serverRpc.AddLocalRpcTarget(secondTarget, new JsonRpcTargetOptions { DisposeOnDisconnect = true });
         serverRpc.StartListening();
