@@ -58,8 +58,9 @@ public class JsonMessageFormatter : FormatterBase, IJsonRpcAsyncMessageTextForma
     /// </summary>
     /// <remarks>
     /// We save MBs of memory by turning off line info handling.
+    /// We reject messages that repeat a property name instead of silently keeping the last value.
     /// </remarks>
-    private static readonly JsonLoadSettings LoadSettings = new JsonLoadSettings { LineInfoHandling = LineInfoHandling.Ignore };
+    private static readonly JsonLoadSettings LoadSettings = new JsonLoadSettings { LineInfoHandling = LineInfoHandling.Ignore, DuplicatePropertyNameHandling = DuplicatePropertyNameHandling.Error };
 
     /// <summary>
     /// A collection of supported protocol versions.
