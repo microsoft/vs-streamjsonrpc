@@ -271,6 +271,15 @@ public class JsonMessageFormatterTests : FormatterTestBase<JsonMessageFormatter>
         Assert.Equal("2019-01-29T03:37:28.4433841Z", value);
     }
 
+    [Theory]
+    [InlineData(@"{""jsonrpc"":""2.0"",""id"":1,""method"":""a"",""method"":""b""}")]
+    [InlineData(@"{""jsonrpc"":""2.0"",""id"":1,""method"":""a"",""params"":{""x"":1,""x"":2}}")]
+    public void Deserialize_RejectsDuplicatePropertyNames(string json)
+    {
+        ReadOnlySequence<byte> jsonSequence = new ReadOnlySequence<byte>(this.Formatter.Encoding.GetBytes(json));
+        Assert.Throws<JsonReaderException>(() => this.Formatter.Deserialize(jsonSequence));
+    }
+
     [Fact]
     public void CustomParametersObjectWithJsonConverterProperties()
     {
