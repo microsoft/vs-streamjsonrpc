@@ -2380,6 +2380,11 @@ public class JsonRpc : IDisposableObservable, IJsonRpcFormatterCallbacks, IJsonR
         JsonRpcError.ErrorDetail errorDetails = this.CreateErrorDetails(request, exception);
         this.ThrowIfNullDetail(exception, errorDetails);
 
+        if (errorDetails.Data is Exception)
+        {
+            errorDetails.Data = new CommonErrorData(exception);
+        }
+
         errorDetails.Code = JsonRpcErrorCode.ResponseSerializationFailure;
         JsonRpcError errorMessage = (this.MessageHandler.Formatter as IJsonRpcMessageFactory)?.CreateErrorMessage() ?? new JsonRpcError();
         errorMessage.RequestId = request.RequestId;

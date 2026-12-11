@@ -25,6 +25,7 @@ public class NullParamsTests
             yield return [new PolyTypeJsonFormatter { TypeShapeProvider = ReflectionTypeShapeProvider.Default }];
             yield return [new MessagePackFormatter()];
             yield return [new NerdbankMessagePackFormatter { TypeShapeProvider = ReflectionTypeShapeProvider.Default }];
+            yield return [new NerdbankJsonFormatter { TypeShapeProvider = ReflectionTypeShapeProvider.Default }];
         }
     }
 

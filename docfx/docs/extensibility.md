@@ -76,6 +76,27 @@ Interop with other parties is most likely with a UTF-8 text encoding of JSON-RPC
 
 StreamJsonRpc includes the following <xref:StreamJsonRpc.IJsonRpcMessageFormatter> implementations:
 
+1. <xref:StreamJsonRpc.NerdbankJsonFormatter> - Uses [Nerdbank.Json][NBJson] to emit UTF-8 JSON.
+    It is NativeAOT safe by default: provide a generated <xref:StreamJsonRpc.NerdbankJsonFormatter.TypeShapeProvider>
+    covering the RPC argument, result, and top-level property types. For example, a witness class
+    annotated with `[GenerateShapeFor<MyType>]` exposes `Witness.GeneratedTypeShapeProvider`.
+    Customize <xref:StreamJsonRpc.NerdbankJsonFormatter.UserDataSerializer> by basing it on
+    <xref:StreamJsonRpc.NerdbankJsonFormatter.DefaultSerializer> (for example, using a `with` expression).
+    RPC-marshalable interfaces require source-generated proxies when running under NativeAOT;
+    dynamic proxy generation is used only when the runtime supports it.
+    Both ends of a connection must agree on the message handler and UTF-8 JSON encoding.
+
+    ```csharp
+    [GenerateShapeFor<MyRequest>]
+    [GenerateShapeFor<MyResponse>]
+    partial class RpcShapes;
+
+    var formatter = new NerdbankJsonFormatter
+    {
+        TypeShapeProvider = RpcShapes.GeneratedTypeShapeProvider,
+    };
+    ```
+
 1. <xref:StreamJsonRpc.NerdbankMessagePackFormatter> - Uses the [`Nerdbank.MessagePack` library][NBMsgPack] to serialize
     each message using the very fast and compact binary [MessagePack format][MessagePackFormat].
     This formatter is NativeAOT ready.
@@ -143,6 +164,15 @@ When the remote party does not support MessagePack but does support UTF-8 encode
 This formatter is compatible with remote systems that use @StreamJsonRpc.JsonMessageFormatter, provided they use the default UTF-8 encoding.
 The remote party must also use the same message handler, such as <xref:StreamJsonRpc.HeaderDelimitedMessageHandler>.
 
+#### When to use <xref:StreamJsonRpc.NerdbankJsonFormatter>
+
+Use this formatter when both parties communicate using UTF-8 JSON and you want a PolyType-based,
+NativeAOT-safe serializer for user data. Generate type shapes for your RPC data types and
+configure custom converters on <xref:StreamJsonRpc.NerdbankJsonFormatter.UserDataSerializer>.
+Unlike <xref:StreamJsonRpc.SystemTextJsonFormatter>, it does not use System.Text.Json to
+serialize user data. Nerdbank.Json applies camel-case naming to object properties by default;
+configure both peers consistently if you change its naming policy.
+
 #### When to use @StreamJsonRpc.JsonMessageFormatter
 
 This formatter is the default for legacy reasons, and offers compatibility with data types that can only be serialized with Newtonsoft.Json.
@@ -152,6 +182,7 @@ This formatter is compatible with remote systems that use <xref:StreamJsonRpc.Sy
 The remote party must also use the same message handler, such as <xref:StreamJsonRpc.HeaderDelimitedMessageHandler>.
 
 [NBMsgPack]: https://github.com/AArnott/Nerdbank.MessagePack
+[NBJson]: https://github.com/AArnott/Nerdbank.Json
 [MessagePackCSharp]: https://github.com/MessagePack-CSharp/MessagePack-CSharp
 [MessagePackUsage]: https://github.com/microsoft/vs-streamjsonrpc/blob/main/test/StreamJsonRpc.Tests/MessagePackFormatterTests.cs
 [MessagePackFormat]: https://msgpack.org/
