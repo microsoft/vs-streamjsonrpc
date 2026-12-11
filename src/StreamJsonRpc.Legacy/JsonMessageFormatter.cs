@@ -16,6 +16,7 @@ using System.Runtime.CompilerServices;
 using System.Runtime.ExceptionServices;
 using System.Runtime.Serialization;
 using System.Text;
+using Microsoft;
 using Microsoft.VisualStudio.Threading;
 using Nerdbank.Streams;
 using Newtonsoft.Json;
@@ -151,6 +152,7 @@ public class JsonMessageFormatter : FormatterBase, IJsonRpcAsyncMessageTextForma
             ContractResolver = new MarshalContractResolver(this, null),
             Converters =
             {
+                new RequestIdJsonConverter(),
                 new JsonProgressServerConverter(this),
                 new JsonProgressClientConverter(this),
                 new AsyncEnumerableConsumerConverter(this),

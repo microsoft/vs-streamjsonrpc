@@ -11,6 +11,7 @@ using System.Runtime.ExceptionServices;
 using System.Runtime.Serialization;
 using System.Text;
 using MessagePack;
+using Microsoft;
 using MessagePack.Formatters;
 using MessagePack.Resolvers;
 using Nerdbank.Streams;

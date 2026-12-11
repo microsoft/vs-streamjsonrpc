@@ -70,7 +70,7 @@ interface IJsonRpcService
     Task SomeOperationAsync();
 }
 
-var client = JsonRpc.Attach<IJsonRpcService>(pipe);
+var client = JsonRpc.Attach<IJsonRpcService>(pipe, new SystemTextJsonFormatter());
 
 // Call the operation, blocking the thread till the operation is done:
 joinableTaskFactory.Run(async delegate
@@ -146,11 +146,11 @@ await server.AddIngredientAsync("eggs", 2); // equivalent to rpc.InvokeAsync("Ad
 In the above example, the @StreamJsonRpc.JsonRpc.Attach``1?displayProperty=nameWithType method uses a generated a proxy that
 implements `IServer` in terms of @StreamJsonRpc.JsonRpc calls, and returned an instance of that object.
 
-A *static* @StreamJsonRpc.JsonRpc.Attach``1(System.IO.Stream)?displayProperty=nameWithType method also exists which streamlines the use case of
-connecting and obtaining a proxy:
+A *static* @StreamJsonRpc.JsonRpc.Attach* method also exists which streamlines the use case of
+connecting and obtaining a proxy. As with other attachment methods, it requires an explicit formatter:
 
 ```cs
-IServer server = JsonRpc.Attach<IServer>(stream);
+IServer server = JsonRpc.Attach<IServer>(stream, new SystemTextJsonFormatter());
 await server.AddIngredientAsync("eggs", 2);
 ```
 

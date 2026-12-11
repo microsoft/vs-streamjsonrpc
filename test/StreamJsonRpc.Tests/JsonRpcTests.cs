@@ -3000,7 +3000,7 @@ public abstract partial class JsonRpcTests : TestBase
     [Fact]
     public void OutboundRequestTimeout_UsesAtomicInt64BackingField()
     {
-        FieldInfo? backingField = typeof(JsonRpc).GetField("outboundRequestTimeoutTicks", BindingFlags.Instance | BindingFlags.NonPublic);
+        FieldInfo? backingField = typeof(global::StreamJsonRpc.JsonRpc).GetField("outboundRequestTimeoutTicks", BindingFlags.Instance | BindingFlags.NonPublic);
         Assert.NotNull(backingField);
         Assert.Equal(typeof(long), backingField.FieldType);
     }

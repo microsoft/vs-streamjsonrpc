@@ -12,14 +12,15 @@ You can use the APIs that accept just one duplex stream by splicing two simplex 
 
 ```cs
 var stdioStream = FullDuplexStream.Splice(readingStream, writingStream);
-var jsonRpc = JsonRpc.Attach(stdioStream);
+var jsonRpc = JsonRpc.Attach(stdioStream, new SystemTextJsonFormatter());
 ```
 
 Certain decisions about the protocol details must be made up front while constructing the @StreamJsonRpc.JsonRpc class.
 This library includes several built-in protocol variants and options, and you can add your own. This is all documented in our [extensibility](extensibility.md) document.
 
-In the remaining samples in this section we use the convenient static @StreamJsonRpc.JsonRpc.Attach* method which
-instantiates the class with the default settings and begins listening for messages immediately. Samples for changing aspects of the protocol are in [a section below](#Configuring).
+In the remaining samples in this section we use the convenient static @StreamJsonRpc.JsonRpc.Attach* method, which
+uses the default JSON-RPC settings and begins listening for messages immediately. Each call explicitly supplies a message formatter.
+Samples for changing aspects of the protocol are in [a section below](#Configuring).
 
 ### Client
 
@@ -27,7 +28,7 @@ To establish the JSON-RPC connection over a @System.IO.Stream, where you will on
 use the static @StreamJsonRpc.JsonRpc.Attach* method:
 
 ```cs
-JsonRpc rpc = JsonRpc.Attach(stream);
+JsonRpc rpc = JsonRpc.Attach(stream, new SystemTextJsonFormatter());
 ```
 
 You can then proceed to send requests using the `rpc` variable. [Learn more about sending requests](sendrequest.md).
@@ -40,7 +41,7 @@ Process childProcess = Process.Start(new ProcessStartInfo("childprocess.exe")
     RedirectStandardInput = true,
     RedirectStandardOutput = true,
 });
-JsonRpc jsonRpc = JsonRpc.Attach(childProcess.StandardInput.BaseStream, childProcess.StandardOutput.BaseStream);
+JsonRpc jsonRpc = JsonRpc.Attach(childProcess.StandardInput.BaseStream, childProcess.StandardOutput.BaseStream, new SystemTextJsonFormatter());
 ```
 
 ### Server (and possibly client also)
@@ -50,7 +51,7 @@ invoked by the remote party:
 
 ```cs
 RpcTarget target = new RpcTarget();
-JsonRpc rpc = JsonRpc.Attach(stream, target);
+JsonRpc rpc = JsonRpc.Attach(stream, new SystemTextJsonFormatter(), target);
 ```
 
 The @StreamJsonRpc.JsonRpc object assigned to the `rpc` variable is now listening for requests on the stream and will invoke
@@ -68,7 +69,7 @@ await rpc.Completion;
 For an invisible process that uses STDIN/STDOUT as its transport for JSON-RPC, this can be trivially done with code like this:
 
 ```cs
-JsonRpc rpc = JsonRpc.Attach(Console.OpenStandardOutput(), Console.OpenStandardInput());
+JsonRpc rpc = JsonRpc.Attach(Console.OpenStandardOutput(), Console.OpenStandardInput(), new SystemTextJsonFormatter());
 ```
 
 But beware that STDIN/STDOUT handles are freely available to all code running in a process.

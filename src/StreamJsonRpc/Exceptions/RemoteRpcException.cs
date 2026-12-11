@@ -2,7 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Runtime.Serialization;
-using Newtonsoft.Json.Linq;
+using System.Text.Json.Nodes;
 using StreamJsonRpc.Protocol;
 
 namespace StreamJsonRpc;
@@ -56,7 +56,7 @@ public abstract class RemoteRpcException : Exception
     /// </summary>
     /// <remarks>
     /// Depending on the <see cref="IJsonRpcMessageFormatter"/> used, the value of this property, if any,
-    /// may be a <see cref="JToken"/> or a deserialized object.
+    /// may be a <see cref="JsonValue"/> or a deserialized object.
     /// If a deserialized object, the type of this object is determined by <see cref="JsonRpc.GetErrorDetailsDataType(JsonRpcError)"/>.
     /// The default implementation of this method produces a <see cref="CommonErrorData"/> object.
     /// </remarks>

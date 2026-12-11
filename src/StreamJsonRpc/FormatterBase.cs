@@ -455,7 +455,6 @@ public abstract class FormatterBase : IJsonRpcFormatterState, IJsonRpcFormatterS
         /// <summary>
         /// Gets or sets the top-level property bag for this message.
         /// </summary>
-        [Newtonsoft.Json.JsonIgnore]
         [IgnoreDataMember]
         public TopLevelPropertyBagBase? TopLevelPropertyBag { get; set; }
 
@@ -503,7 +502,6 @@ public abstract class FormatterBase : IJsonRpcFormatterState, IJsonRpcFormatterS
         /// <summary>
         /// Gets or sets the top-level property bag for this message.
         /// </summary>
-        [Newtonsoft.Json.JsonIgnore]
         [IgnoreDataMember]
         [PropertyShape(Ignore = true)]
         public TopLevelPropertyBagBase? TopLevelPropertyBag { get; set; }
@@ -548,7 +546,6 @@ public abstract class FormatterBase : IJsonRpcFormatterState, IJsonRpcFormatterS
         /// <summary>
         /// Gets or sets the top-level property bag for this message.
         /// </summary>
-        [Newtonsoft.Json.JsonIgnore]
         [IgnoreDataMember]
         [PropertyShape(Ignore = true)]
         public TopLevelPropertyBagBase? TopLevelPropertyBag { get; set; }

@@ -4,14 +4,12 @@
 using System.Diagnostics;
 using System.Globalization;
 using System.Text.Json.Nodes;
-using Newtonsoft.Json;
 
 namespace StreamJsonRpc;
 
 /// <summary>
 /// Represents the ID of a request, whether it is a number or a string.
 /// </summary>
-[JsonConverter(typeof(RequestIdJsonConverter))]
 [System.Text.Json.Serialization.JsonConverter(typeof(SystemTextJsonFormatter.RequestIdSTJsonConverter))]
 public struct RequestId : IEquatable<RequestId>
 {
@@ -122,7 +120,7 @@ public struct RequestId : IEquatable<RequestId>
             value is long l ? new RequestId(l) :
             value is string s ? new RequestId(s) :
             value is int i ? new RequestId(i) :
-            throw new JsonSerializationException("Unexpected type for id property: " + value.GetType().Name);
+            throw new System.Text.Json.JsonException("Unexpected type for id property: " + value.GetType().Name);
     }
 
     internal JsonValue? AsJsonValue() =>

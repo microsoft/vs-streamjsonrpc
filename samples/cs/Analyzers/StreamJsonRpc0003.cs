@@ -10,7 +10,7 @@ namespace StreamJsonRpc0003.Violation
 
         void Foo(Stream s)
         {
-            IMyService proxy = JsonRpc.Attach<IMyService>(s); // StreamJsonRpc0003 diagnostic here
+            IMyService proxy = JsonRpc.Attach<IMyService>(s, new SystemTextJsonFormatter()); // StreamJsonRpc0003 diagnostic here
             using (proxy as IDisposable)
             {
             }
@@ -32,7 +32,7 @@ namespace StreamJsonRpc0003.Fix
 
         void Foo(Stream s)
         {
-            IMyService proxy = JsonRpc.Attach<IMyService>(s);
+            IMyService proxy = JsonRpc.Attach<IMyService>(s, new SystemTextJsonFormatter());
             using (proxy as IDisposable)
             {
             }

@@ -6,3 +6,5 @@ global using PolyType;
 global using StreamJsonRpc;
 global using StreamJsonRpc.Protocol;
 global using Xunit;
+global using HeaderDelimitedMessageHandler = StreamJsonRpc.Tests.HeaderDelimitedMessageHandlerTestCompatibility;
+global using JsonRpc = StreamJsonRpc.Tests.JsonRpcTestCompatibility;

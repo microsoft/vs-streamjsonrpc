@@ -13,8 +13,8 @@ public partial class JsonContractResolverTest : TestBase
     private static readonly IContractResolver SharedContractResolver = new CamelCasePropertyNamesContractResolver();
 
     private readonly Server server = new Server();
-    private readonly JsonRpc serverRpc;
-    private readonly JsonRpc clientRpc;
+    private readonly global::StreamJsonRpc.JsonRpc serverRpc;
+    private readonly global::StreamJsonRpc.JsonRpc clientRpc;
     private readonly IServer client;
 
     public JsonContractResolverTest(ITestOutputHelper logger)

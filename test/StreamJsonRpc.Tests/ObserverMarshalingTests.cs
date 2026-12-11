@@ -12,8 +12,8 @@ using Nerdbank.Streams;
 public abstract partial class ObserverMarshalingTests : TestBase
 {
     protected readonly Server server = new Server();
-    protected readonly JsonRpc serverRpc;
-    protected readonly JsonRpc clientRpc;
+    protected readonly global::StreamJsonRpc.JsonRpc serverRpc;
+    protected readonly global::StreamJsonRpc.JsonRpc clientRpc;
     protected readonly IServer client;
 
     private const string ExceptionMessage = "Some exception";

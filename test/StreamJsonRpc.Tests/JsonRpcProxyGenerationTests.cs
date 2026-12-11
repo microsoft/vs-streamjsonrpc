@@ -20,11 +20,11 @@ public abstract partial class JsonRpcProxyGenerationTests : TestBase
 {
     private readonly Server server;
     private FullDuplexStream serverStream;
-    private JsonRpc serverRpc;
+    private global::StreamJsonRpc.JsonRpc serverRpc;
 
     private FullDuplexStream clientStream;
     private IServerDerived clientRpc;
-    private JsonRpc clientJsonRpc;
+    private global::StreamJsonRpc.JsonRpc clientJsonRpc;
 
     protected JsonRpcProxyGenerationTests(ITestOutputHelper logger, JsonRpcProxyOptions.ProxyImplementation proxyImplementation)
         : base(logger)
@@ -532,7 +532,7 @@ public abstract partial class JsonRpcProxyGenerationTests : TestBase
     [Fact]
     public void IsDisposedReturnsTrueWhenJsonRpcIsDisposed()
     {
-        JsonRpc jsonRpc = ((IJsonRpcClientProxy)this.clientRpc).JsonRpc;
+        global::StreamJsonRpc.JsonRpc jsonRpc = ((IJsonRpcClientProxy)this.clientRpc).JsonRpc;
         jsonRpc.Dispose();
 
         var disposableClient = (IDisposableObservable)this.clientRpc;

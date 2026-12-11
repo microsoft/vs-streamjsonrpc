@@ -152,7 +152,7 @@ public class JsonRpcRequestTests
             NamedArguments = new Dictionary<string, object?>(),
         };
         ParameterInfo reflectedParameter = typeof(JsonRpcRequestTests).GetMethod(nameof(RequiredTarget), BindingFlags.NonPublic | BindingFlags.Static)!.GetParameters()[0];
-        Type effectiveParameterType = typeof(JsonRpc).Assembly.GetType("StreamJsonRpc.MethodSignatureAndTarget+EffectiveParameterInfo", throwOnError: true)!;
+        Type effectiveParameterType = typeof(global::StreamJsonRpc.JsonRpc).Assembly.GetType("StreamJsonRpc.MethodSignatureAndTarget+EffectiveParameterInfo", throwOnError: true)!;
         var effectiveParameter = (ParameterInfo)Activator.CreateInstance(
             effectiveParameterType,
             BindingFlags.Instance | BindingFlags.NonPublic,

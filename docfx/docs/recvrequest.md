@@ -52,7 +52,7 @@ You can now pass an instance of this class to @StreamJsonRpc.JsonRpc to register
 and start listening for requests:
 
 ```cs
-JsonRpc rpc = JsonRpc.Attach(stream, new Server());
+JsonRpc rpc = JsonRpc.Attach(stream, new SystemTextJsonFormatter(), new Server());
 ```
 
 StreamJsonRpc automatically creates an alias for async methods that omit the `Async` suffix.
@@ -65,12 +65,12 @@ The <xref:StreamJsonRpc.JsonRpcTargetOptions.AllowNonPublicInvocation?displayPro
 are invokable by a JSON-RPC client. In StreamJsonRpc 1.x this property defaults to `true`, but defaults to `false`
 as of 2.0 for better security by default.
 
-To adjust the value to a non-default setting, add the target object using the <xref:StreamJsonRpc.JsonRpc.AddLocalRpcTarget*> method
-instead of using the <xref:StreamJsonRpc.JsonRpc.Attach*> method of the @StreamJsonRpc.JsonRpc constructor that accepts a target object as an argument.
+To adjust the value, create a @StreamJsonRpc.JsonRpc instance with an explicit formatter-backed message handler, then add the target with the <xref:StreamJsonRpc.JsonRpc.AddLocalRpcTarget*> method
+instead of passing the target to the <xref:StreamJsonRpc.JsonRpc.Attach*> method.
 For example:
 
 ```cs
-JsonRpc rpc = new JsonRpc(stream);
+JsonRpc rpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 rpc.AddLocalRpcTarget(
     new Server(),
     new JsonRpcTargetOptions
@@ -117,7 +117,7 @@ to use locally, you can apply a transform. For example, in the `Server` class ab
 using camelCase instead of PascalCase by applying a transform like this:
 
 ```cs
-JsonRpc rpc = new JsonRpc(stream);
+JsonRpc rpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 rpc.AddLocalRpcTarget(
     new Server(),
     new JsonRpcTargetOptions
@@ -153,7 +153,7 @@ You can also register individual methods for callbacks. This works with <xref:Sy
 or a delegate. This requires using the @StreamJsonRpc.JsonRpc constructor syntax:
 
 ```cs
-JsonRpc rpc = new JsonRpc(stream);
+JsonRpc rpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 rpc.AddLocalRpcMethod("sumOf", new Func<int, int, int>((a, b) => a + b));
 rpc.AddLocalRpcMethod("difference", new Func<int, int, int>((a, b) => a - b));
 rpc.AddLocalRpcMethod("readFile", new Func<string, Task<string>>(path => File.ReadAllTextAsync(path)));
@@ -232,7 +232,7 @@ To create a configurable @StreamJsonRpc.JsonRpc instance that does not immediate
 @StreamJsonRpc.JsonRpc constructor instead of the static <xref:StreamJsonRpc.JsonRpc.Attach*> method:
 
 ```cs
-var rpc = new JsonRpc(stream);
+var rpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 
 // Here, you can configure all you want, by adding targets, converters, etc.
 var target = new Server();
@@ -247,7 +247,7 @@ This protects you from accidentally listening before adding target objects, resu
 where requests are rejected.
 
 ```cs
-var rpc = new JsonRpc(stream);
+var rpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 rpc.StartListening();
 rpc.AddLocalRpcTarget(new Server()); // WRONG ORDER: THIS WILL THROW.
 ```
@@ -263,7 +263,7 @@ adding another target object. This would necessarily be a configuration change a
 This can be done like so:
 
 ```cs
-var rpc = new JsonRpc(stream);
+var rpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 rpc.AddLocalRpcTarget(new Server1(rpc));
 rpc.StartListening();
 

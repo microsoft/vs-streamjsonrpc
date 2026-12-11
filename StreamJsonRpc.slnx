@@ -22,6 +22,7 @@
     <File Path="src/Directory.Build.targets" />
     <Project Path="src/StreamJsonRpc.Analyzers.CodeFixes/StreamJsonRpc.Analyzers.CodeFixes.csproj" />
     <Project Path="src/StreamJsonRpc.Analyzers/StreamJsonRpc.Analyzers.csproj" />
+    <Project Path="src/StreamJsonRpc.Legacy/StreamJsonRpc.Legacy.csproj" Id="82c6bf0e-8c65-46ca-9587-1d76f97f9107" />
     <Project Path="src/StreamJsonRpc/StreamJsonRpc.csproj" />
   </Folder>
   <Folder Name="/samples/">

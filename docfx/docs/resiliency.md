@@ -59,7 +59,7 @@ To execute all locally invoked RPC methods on a single, dedicated thread, you ma
 the default <xref:System.Threading.SynchronizationContext> with a single-threaded one like this:
 
 ```cs
-var jsonRpc = new JsonRpc(stream);
+var jsonRpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 
 // Set up a sync context that will only execute code on one thread (this one).
 var singleThreadedSyncContext = new SingleThreadedSynchronizationContext();
@@ -137,7 +137,7 @@ Prior to v2.6 the default behavior was no <xref:System.Threading.Synchronization
 Whether before or after StreamJsonRpc v2.6, either behavior can be achieved by setting (or clearing) the <xref:StreamJsonRpc.JsonRpc.SynchronizationContext> property, as in this example:
 
 ```cs
-var jsonRpc = new JsonRpc(stream);
+var jsonRpc = new JsonRpc(new HeaderDelimitedMessageHandler(stream, new SystemTextJsonFormatter()));
 
 // Get v2.6+ default behavior in versions before 2.6:
 // ordering preserved at expense of no concurrency prior to first yielding await.

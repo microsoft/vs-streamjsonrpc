@@ -74,7 +74,8 @@ so that it can be used with an @StreamJsonRpc.IJsonRpcMessageHandler such as <xr
 text encoding to use at the transport level.
 Interop with other parties is most likely with a UTF-8 text encoding of JSON-RPC messages.
 
-StreamJsonRpc includes the following <xref:StreamJsonRpc.IJsonRpcMessageFormatter> implementations:
+The core `StreamJsonRpc` package includes <xref:StreamJsonRpc.SystemTextJsonFormatter>, <xref:StreamJsonRpc.PolyTypeJsonFormatter>, and <xref:StreamJsonRpc.NerdbankMessagePackFormatter>.
+The <xref:StreamJsonRpc.JsonMessageFormatter> and <xref:StreamJsonRpc.MessagePackFormatter> implementations are provided by the separate `StreamJsonRpc.Legacy` package.
 
 1. <xref:StreamJsonRpc.NerdbankMessagePackFormatter> - Uses the [`Nerdbank.MessagePack` library][NBMsgPack] to serialize
     each message using the very fast and compact binary [MessagePack format][MessagePackFormat].
@@ -145,7 +146,8 @@ The remote party must also use the same message handler, such as <xref:StreamJso
 
 #### When to use @StreamJsonRpc.JsonMessageFormatter
 
-This formatter is the default for legacy reasons, and offers compatibility with data types that can only be serialized with Newtonsoft.Json.
+This legacy formatter offers compatibility with data types that can only be serialized with Newtonsoft.Json.
+StreamJsonRpc no longer selects a formatter implicitly; choose this formatter explicitly when you need it.
 It produces JSON text and allows configuring the text encoding, with UTF-8 being the default.
 
 This formatter is compatible with remote systems that use <xref:StreamJsonRpc.SystemTextJsonFormatter> when using the default UTF-8 encoding.

@@ -9,8 +9,8 @@ There are scenarios where users may need to add remote RPC targets to facilitate
 There is a direct RPC connection between client and server, and server and remote. However, client and remote may need to send messages to each other as well. To do so, users can utilize the remote target feature:
 
 ``` csharp
-var serverToClientRpc = new JsonRpc(clientStream, new ClientTarget());
-var serverToRemoteRpc = new JsonRpc(remoteStream, new RemoteTarget());
+var serverToClientRpc = new JsonRpc(new HeaderDelimitedMessageHandler(clientStream, new SystemTextJsonFormatter()), new ClientTarget());
+var serverToRemoteRpc = new JsonRpc(new HeaderDelimitedMessageHandler(remoteStream, new SystemTextJsonFormatter()), new RemoteTarget());
 
 // This allows the client endpoint to send messages to the remote endpoint.
 serverToClientRpc.AddRemoteTarget(serverToRemoteRpc);
@@ -44,10 +44,10 @@ public static class Sample
 {
     public static async Task InterceptionTest()
     {
-        var clientRpc = new JsonRpc(clientServerStream);
-        var serverClientRpc = new JsonRpc(serverClientStream, new ServerTarget());
-        var serverRemoteRpc = new JsonRpc(serverRemoteStream);
-        var remoteServerRpc = new JsonRpc(remoteServerStream, new RemoteTarget());
+        var clientRpc = new JsonRpc(new HeaderDelimitedMessageHandler(clientServerStream, new SystemTextJsonFormatter()));
+        var serverClientRpc = new JsonRpc(new HeaderDelimitedMessageHandler(serverClientStream, new SystemTextJsonFormatter()), new ServerTarget());
+        var serverRemoteRpc = new JsonRpc(new HeaderDelimitedMessageHandler(serverRemoteStream, new SystemTextJsonFormatter()));
+        var remoteServerRpc = new JsonRpc(new HeaderDelimitedMessageHandler(remoteServerStream, new SystemTextJsonFormatter()), new RemoteTarget());
 
         serverClientRpc.AddRemoteTarget(serverRemoteRpc);
 

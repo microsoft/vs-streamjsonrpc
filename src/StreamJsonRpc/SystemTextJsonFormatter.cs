@@ -1500,7 +1500,7 @@ public partial class SystemTextJsonFormatter : FormatterBase, IJsonRpcMessageFor
         }
     }
 
-    /// <inheritdoc cref="MessagePackFormatter.ToStringHelper"/>
+    /// <summary>Renders serialized messages for diagnostic tracing.</summary>
     private class ToStringHelper
     {
         private ReadOnlySequence<byte>? encodedMessage;

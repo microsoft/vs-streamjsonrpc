@@ -45,11 +45,11 @@ module Program =
             do! clientPipe.ConnectAsync()
             do! serverConnection
 
-            use serverRpc = new JsonRpc(serverPipe)
+            use serverRpc = new JsonRpc(new HeaderDelimitedMessageHandler(serverPipe, new SystemTextJsonFormatter()))
             serverRpc.AddLocalRpcTarget<IGreeter>(Greeter(), JsonRpcTargetOptions())
             serverRpc.StartListening()
 
-            use clientRpc = new JsonRpc(clientPipe)
+            use clientRpc = new JsonRpc(new HeaderDelimitedMessageHandler(clientPipe, new SystemTextJsonFormatter()))
             let server = clientRpc.Attach<IGreeter>()
             clientRpc.StartListening()
 

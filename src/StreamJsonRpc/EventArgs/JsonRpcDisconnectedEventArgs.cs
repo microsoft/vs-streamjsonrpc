@@ -1,8 +1,6 @@
 ﻿// Copyright (c) Microsoft Corporation. All rights reserved.
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
-using Newtonsoft.Json.Linq;
-
 namespace StreamJsonRpc;
 
 /// <summary>
@@ -37,36 +35,6 @@ public class JsonRpcDisconnectedEventArgs : EventArgs
     }
 
     /// <summary>
-    /// Initializes a new instance of the <see cref="JsonRpcDisconnectedEventArgs"/> class.
-    /// </summary>
-    /// <param name="description">The description.</param>
-    /// <param name="reason">The reason for disconnection.</param>
-    /// <param name="lastMessage">The last message.</param>
-    [Obsolete("Avoid overloads that assume the message is exchanged by JToken.")]
-    public JsonRpcDisconnectedEventArgs(string description, DisconnectedReason reason, JToken? lastMessage)
-        : this(description, reason, lastMessage: lastMessage, exception: null)
-    {
-    }
-
-    /// <summary>
-    /// Initializes a new instance of the <see cref="JsonRpcDisconnectedEventArgs"/> class.
-    /// </summary>
-    /// <param name="description">The description.</param>
-    /// <param name="reason">The reason for disconnection.</param>
-    /// <param name="lastMessage">The last message.</param>
-    /// <param name="exception">The exception.</param>
-    [Obsolete("Avoid overloads that assume the message is exchanged by JToken.")]
-    public JsonRpcDisconnectedEventArgs(string description, DisconnectedReason reason, JToken? lastMessage, Exception? exception)
-    {
-        Requires.NotNullOrWhiteSpace(description, nameof(description));
-
-        this.Description = description;
-        this.Reason = reason;
-        this.LastMessage = lastMessage;
-        this.Exception = exception;
-    }
-
-    /// <summary>
     /// Gets the description.
     /// </summary>
     public string Description { get; }
@@ -75,12 +43,6 @@ public class JsonRpcDisconnectedEventArgs : EventArgs
     /// Gets the reason.
     /// </summary>
     public DisconnectedReason Reason { get; }
-
-    /// <summary>
-    /// Gets the last message.
-    /// </summary>
-    [Obsolete("Avoid using properties that assume the message is exchanged by JToken.")]
-    public JToken? LastMessage { get; }
 
     /// <summary>
     /// Gets the exception.

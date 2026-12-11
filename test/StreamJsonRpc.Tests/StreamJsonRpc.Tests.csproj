@@ -68,6 +68,7 @@
   <ItemGroup>
     <ProjectReference Include="..\StreamJsonRpc.Tests.ExternalAssembly\StreamJsonRpc.Tests.ExternalAssembly.csproj" />
     <ProjectReference Include="..\..\src\StreamJsonRpc\StreamJsonRpc.csproj" />
+    <ProjectReference Include="..\..\src\StreamJsonRpc.Legacy\StreamJsonRpc.Legacy.csproj" />
   </ItemGroup>
   <ItemGroup>
     <PackageReference Include="Microsoft.AspNetCore.TestHost" />

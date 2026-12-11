@@ -16,8 +16,8 @@ using Newtonsoft.Json;
 public abstract partial class MarshalableProxyTests : TestBase
 {
     protected readonly Server server = new Server();
-    protected readonly JsonRpc serverRpc;
-    protected readonly JsonRpc clientRpc;
+    protected readonly global::StreamJsonRpc.JsonRpc serverRpc;
+    protected readonly global::StreamJsonRpc.JsonRpc clientRpc;
     protected readonly IServer client;
 
     protected MarshalableProxyTests(ITestOutputHelper logger)
@@ -627,7 +627,7 @@ public abstract partial class MarshalableProxyTests : TestBase
         // Try to send the proxy to a *different* server. This should fail.
         var pipes = FullDuplexStream.CreatePipePair();
         IServer client2 = JsonRpc.Attach<IServer>(new LengthHeaderMessageHandler(pipes.Item1, this.CreateFormatter()));
-        JsonRpc clientRpc2 = ((IJsonRpcClientProxy)this.client).JsonRpc;
+        global::StreamJsonRpc.JsonRpc clientRpc2 = ((IJsonRpcClientProxy)this.client).JsonRpc;
         Server server2 = new();
         JsonRpc serverRpc2 = new JsonRpc(new LengthHeaderMessageHandler(pipes.Item2, this.CreateFormatter()));
         serverRpc2.AddLocalRpcTarget(server2);

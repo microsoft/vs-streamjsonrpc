@@ -104,7 +104,6 @@ public partial class JsonRpcError : JsonRpcMessage, IJsonRpcMessageWithId
         /// Gets or sets additional data about the error.
         /// </summary>
         [DataMember(Name = "data", Order = 2, IsRequired = false)]
-        [Newtonsoft.Json.JsonProperty(DefaultValueHandling = Newtonsoft.Json.DefaultValueHandling.Ignore)]
         [STJ.JsonPropertyName("data"), STJ.JsonPropertyOrder(2)]
         [PropertyShape(Name = "data", Order = 2)]
         public object? Data { get; set; }

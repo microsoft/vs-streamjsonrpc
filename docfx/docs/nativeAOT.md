@@ -12,11 +12,11 @@ A consuming application can target NativeAOT while referencing StreamJsonRpc by 
    If the RPC contracts live in a separate assembly, you can optionally expose the proxies with `[assembly: ExportRpcContractProxies]` to allow the interceptor to construct proxies directly, avoiding reflection overhead.
    When generated proxies are not accessible from the calling assembly (for example, when they are not exported), the interceptor falls back to reflection-based activation of those proxies, which still works but is slower.
 
-   Use the <xref:StreamJsonRpc.JsonRpcProxyInterfaceGroupAttribute> to specify sets of interfaces that should be supported.
+       Use the <xref:StreamJsonRpc.JsonRpcProxyInterfaceGroupAttribute> to specify sets of interfaces that should be supported.
 
-   Set the <xref:StreamJsonRpc.JsonRpcProxyOptions.AcceptProxyWithExtraInterfaces?displayProperty=nameWithType> property to `true` to reduce the number of predefined groups for which proxies must be specially generated.
-1. Use <xref:StreamJsonRpc.NerdbankMessagePackFormatter> or <xref:StreamJsonRpc.SystemTextJsonFormatter> instead of the default <xref:StreamJsonRpc.JsonMessageFormatter>.
-   <xref:StreamJsonRpc.NerdbankMessagePackFormatter> provides the best and safest experience and greatest set of functionality when you can use MessagePack encoding, including support for [RPC marshalable objects](../exotic_types/rpc_marshalable_objects.md) in NativeAOT scenarios, but <xref:StreamJsonRpc.SystemTextJsonFormatter> must be used when UTF-8 JSON encoding is required.
+       Set the <xref:StreamJsonRpc.JsonRpcProxyOptions.AcceptProxyWithExtraInterfaces?displayProperty=nameWithType> property to `true` to reduce the number of predefined groups for which proxies must be specially generated.
+   1. Use <xref:StreamJsonRpc.NerdbankMessagePackFormatter> or <xref:StreamJsonRpc.SystemTextJsonFormatter> for NativeAOT scenarios.
+       StreamJsonRpc does not select a formatter implicitly, so choose one explicitly. The Nerdbank formatter provides the best and safest experience and greatest set of functionality when you can use MessagePack encoding, including support for [RPC marshalable objects](../exotic_types/rpc_marshalable_objects.md) in NativeAOT scenarios, but <xref:StreamJsonRpc.SystemTextJsonFormatter> must be used when UTF-8 JSON encoding is required.
 1. Set <xref:System.Text.Json.JsonSerializerOptions.TypeInfoResolver> on the <xref:StreamJsonRpc.SystemTextJsonFormatter.JsonSerializerOptions?displayProperty=nameWithType> property to the `Default` property on your class that derives from <xref:System.Text.Json.Serialization.JsonSerializerContext>.
 1. When using <xref:StreamJsonRpc.SystemTextJsonFormatter> with <xref:System.Collections.Generic.IAsyncEnumerable`1> or <xref:System.IProgress`1>, call <xref:StreamJsonRpc.SystemTextJsonFormatter.RegisterGenericType*> for each value type used as `T`.
    Registering these types statically allows NativeAOT to generate the specialized converters; adding the constructed generic types to your <xref:System.Text.Json.Serialization.JsonSerializerContext> alone is not sufficient.

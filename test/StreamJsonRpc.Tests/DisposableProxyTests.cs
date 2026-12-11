@@ -16,8 +16,8 @@ using PolyType;
 public abstract partial class DisposableProxyTests : TestBase
 {
     protected readonly Server server = new Server();
-    protected readonly JsonRpc serverRpc;
-    protected readonly JsonRpc clientRpc;
+    protected readonly global::StreamJsonRpc.JsonRpc serverRpc;
+    protected readonly global::StreamJsonRpc.JsonRpc clientRpc;
     protected readonly IServer client;
 
     protected DisposableProxyTests(ITestOutputHelper logger)

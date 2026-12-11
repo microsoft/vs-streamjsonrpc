@@ -7,6 +7,12 @@
 					"files": [
 						"**/*.csproj"
 					]
+				},
+				{
+					"src": "../src/StreamJsonRpc.Legacy",
+					"files": [
+						"**/*.csproj"
+					]
 				}
 			],
 			"dest": "api",

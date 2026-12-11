@@ -17,6 +17,6 @@ public class ArchitectureTests
     [Fact]
     public void NoInterceptors()
     {
-        Assert.DoesNotContain(typeof(JsonRpc).Assembly.GetTypes(), t => t.Namespace == "StreamJsonRpc.Generated" && t.Name != "StreamJsonRpc_Reflection_ProxyBase_IObserverProxyGenerator_Proxy`1" && t.GetCustomAttribute<CompilerGeneratedAttribute>() is null);
+        Assert.DoesNotContain(typeof(global::StreamJsonRpc.JsonRpc).Assembly.GetTypes(), t => t.Namespace == "StreamJsonRpc.Generated" && t.Name != "StreamJsonRpc_Reflection_ProxyBase_IObserverProxyGenerator_Proxy`1" && t.GetCustomAttribute<CompilerGeneratedAttribute>() is null);
     }
 }

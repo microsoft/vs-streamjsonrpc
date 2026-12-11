@@ -616,7 +616,6 @@ internal abstract partial class MessageFormatterRpcMarshaledContextTracker
     [GenerateShape]
     internal partial struct MarshalToken
     {
-        [MessagePack.SerializationConstructor]
         public MarshalToken(int marshaled, long handle, string? lifetime = null, int[]? optionalInterfaces = null)
         {
             this.Marshaled = marshaled;

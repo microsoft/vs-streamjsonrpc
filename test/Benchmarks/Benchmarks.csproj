@@ -14,5 +14,6 @@
 
   <ItemGroup>
     <ProjectReference Include="..\..\src\StreamJsonRpc\StreamJsonRpc.csproj" />
+    <ProjectReference Include="..\..\src\StreamJsonRpc.Legacy\StreamJsonRpc.Legacy.csproj" />
   </ItemGroup>
 </Project>
