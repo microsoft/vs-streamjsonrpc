@@ -214,7 +214,9 @@ public class HeaderDelimitedMessageHandler : PipeMessageHandler
         }
 
         cancellationToken.ThrowIfCancellationRequested();
-        Encoding contentEncoding = this.Encoding;
+
+        // Binary formatters (e.g. MessagePack) have no text encoding, so there is no charset to announce for them.
+        Encoding? contentEncoding = (this.Formatter as IJsonRpcMessageTextFormatter)?.Encoding;
         try
         {
             this.Formatter.Serialize(this.contentSequenceBuilder, content);
@@ -243,10 +245,11 @@ public class HeaderDelimitedMessageHandler : PipeMessageHandler
             CrlfBytes.CopyTo(headerMemory.Slice(bytesWritten));
             bytesWritten += CrlfBytes.Length;
 
-            // Transmit the Content-Type header, but only when using a non-default encoding.
+            // Transmit the Content-Type header, but only when using a non-default encoding or subtype.
             // We suppress it when it is the default both for smaller messages and to avoid
             // having to load System.Net.Http on the receiving end in order to parse it.
-            if (DefaultContentEncoding.WebName != contentEncoding.WebName || this.SubType != DefaultSubType)
+            bool nonDefaultEncoding = contentEncoding is not null && DefaultContentEncoding.WebName != contentEncoding.WebName;
+            if (nonDefaultEncoding || this.SubType != DefaultSubType)
             {
                 ContentTypeHeaderName.CopyTo(headerMemory.Slice(bytesWritten));
                 bytesWritten += ContentTypeHeaderName.Length;
@@ -255,8 +258,11 @@ public class HeaderDelimitedMessageHandler : PipeMessageHandler
 
                 bytesWritten += WriteHeaderText("application/", headerMemory.Slice(bytesWritten).Span);
                 bytesWritten += WriteHeaderText(this.SubType, headerMemory.Slice(bytesWritten).Span);
-                bytesWritten += WriteHeaderText("; charset=", headerMemory.Slice(bytesWritten).Span);
-                bytesWritten += WriteHeaderText(contentEncoding.WebName, headerMemory.Slice(bytesWritten).Span);
+                if (contentEncoding is not null)
+                {
+                    bytesWritten += WriteHeaderText("; charset=", headerMemory.Slice(bytesWritten).Span);
+                    bytesWritten += WriteHeaderText(contentEncoding.WebName, headerMemory.Slice(bytesWritten).Span);
+                }
 
                 CrlfBytes.CopyTo(headerMemory.Slice(bytesWritten));
                 bytesWritten += CrlfBytes.Length;

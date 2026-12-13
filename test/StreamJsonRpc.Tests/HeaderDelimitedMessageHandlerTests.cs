@@ -5,9 +5,11 @@ using System.Buffers;
 using System.IO.Pipelines;
 using System.Text;
 using Microsoft.VisualStudio.Threading;
+using Nerdbank.Streams;
+using PolyType;
 using StreamJsonRpc.Reflection;
 
-public class HeaderDelimitedMessageHandlerTests : TestBase
+public partial class HeaderDelimitedMessageHandlerTests : TestBase
 {
     private const string CRLF = "\r\n";
     private Stream sendingStream = new MemoryStream();
@@ -44,6 +46,48 @@ public class HeaderDelimitedMessageHandlerTests : TestBase
             new MockFormatter());
         Assert.Throws<NotSupportedException>(() => this.handler.Encoding);
         Assert.Throws<NotSupportedException>(() => this.handler.Encoding = Encoding.UTF8);
+    }
+
+    [Fact]
+    public async Task BinaryFormatter_WritesNoContentTypeAndRoundTrips()
+    {
+        this.handler = this.CreateHandler(CreateBinaryFormatter());
+        await this.handler.WriteAsync(new JsonRpcRequest { RequestId = new RequestId(1), Method = "test" }, this.TimeoutToken);
+
+        string headers = this.GetWrittenHeaders();
+        Assert.DoesNotContain("Content-Type", headers);
+
+        JsonRpcRequest readContent = await this.ReadBackWrittenMessageAsync();
+        Assert.Equal("test", readContent.Method);
+    }
+
+    [Fact]
+    public async Task BinaryFormatter_SubTypeWritesContentTypeWithoutCharset()
+    {
+        this.handler = this.CreateHandler(CreateBinaryFormatter());
+        this.handler.SubType = "msgpack";
+        await this.handler.WriteAsync(new JsonRpcRequest { RequestId = new RequestId(1), Method = "test" }, this.TimeoutToken);
+
+        string headers = this.GetWrittenHeaders();
+        Assert.Contains("Content-Type: application/msgpack" + CRLF, headers);
+        Assert.DoesNotContain("charset", headers);
+
+        JsonRpcRequest readContent = await this.ReadBackWrittenMessageAsync();
+        Assert.Equal("test", readContent.Method);
+    }
+
+    [Fact]
+    public async Task BinaryFormatter_JsonRpcInvocation()
+    {
+        (System.IO.Pipelines.IDuplexPipe serverPipe, System.IO.Pipelines.IDuplexPipe clientPipe) = FullDuplexStream.CreatePipePair();
+        using var server = new JsonRpc(new HeaderDelimitedMessageHandler(serverPipe, CreateBinaryFormatter()));
+        using var client = new JsonRpc(new HeaderDelimitedMessageHandler(clientPipe, CreateBinaryFormatter()));
+        server.AddLocalRpcMethod("Add", new Func<int, int, int>((a, b) => a + b));
+        server.StartListening();
+        client.StartListening();
+
+        int sum = await client.InvokeWithCancellationAsync<int>("Add", [1, 2], this.TimeoutToken);
+        Assert.Equal(3, sum);
     }
 
     [Fact]
@@ -162,6 +206,37 @@ CRLF +
         Assert.Throws<ArgumentException>(() => this.handler.SubType = new string('a', 980));
     }
 
+    private static NerdbankMessagePackFormatter CreateBinaryFormatter() => new() { TypeShapeProvider = Witness.GeneratedTypeShapeProvider };
+
+    private HeaderDelimitedMessageHandler CreateHandler(IJsonRpcMessageFormatter formatter)
+    {
+        return new HeaderDelimitedMessageHandler(
+            PipeWriter.Create(this.sendingStream, new StreamPipeWriterOptions(leaveOpen: true)),
+            PipeReader.Create(this.receivingStream, new StreamPipeReaderOptions(leaveOpen: true)),
+            formatter);
+    }
+
+    private string GetWrittenHeaders()
+    {
+        byte[] written = ((MemoryStream)this.sendingStream).ToArray();
+        string text = Encoding.ASCII.GetString(written);
+        int end = text.IndexOf(CRLF + CRLF, StringComparison.Ordinal);
+        Assert.True(end >= 0, "The end of the headers was not found.");
+        return text.Substring(0, end + CRLF.Length);
+    }
+
+    private async Task<JsonRpcRequest> ReadBackWrittenMessageAsync()
+    {
+        byte[] written = ((MemoryStream)this.sendingStream).ToArray();
+        this.receivingStream.Write(written, 0, written.Length);
+        this.receivingStream.Position = 0;
+
+        var readContent = (JsonRpcRequest?)await this.handler.ReadAsync(this.TimeoutToken);
+        Assert.NotNull(readContent);
+        (this.handler as IJsonRpcMessageBufferManager)?.DeserializationComplete(readContent);
+        return readContent;
+    }
+
     private class MockFormatter : IJsonRpcMessageFormatter
     {
         public JsonRpcMessage Deserialize(ReadOnlySequence<byte> contentBuffer)
@@ -227,4 +302,7 @@ CRLF +
 
         internal void PauseNextAdvance() => Interlocked.Exchange(ref this.pauseNextAdvance, 1);
     }
+
+    [GenerateShapeFor<int>]
+    private partial class Witness;
 }
