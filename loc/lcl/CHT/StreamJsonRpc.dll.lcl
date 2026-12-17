@@ -260,7 +260,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed after listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[接聽訊息後不允許此作業。]]></Val>
+            <Val><![CDATA[開始接聽訊息之後，不允許此作業。]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -623,7 +623,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The {0} and {1} parameters exceed length of array.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} 和 {1} 參數超過數位長度。]]></Val>
+            <Val><![CDATA[{0} 和 {1} 參數超過陣列的長度。]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -749,7 +749,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Incoming JSON-RPC message did not conform to a recognized pattern.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[傳入的 JSON-RPC 訊息不符合可辨識的模式。]]></Val>
+            <Val><![CDATA[內送 JSON-RPC 訊息不符合可辨識的模式。]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -858,7 +858,7 @@
       <Str Cat="Text">
         <Val><![CDATA[© Microsoft Corporation. All rights reserved.]]></Val>
         <Tgt Cat="Text" Stat="Loc" Orig="New">
-          <Val><![CDATA[© Microsoft Corporation.著作權所有，並保留一切權利。]]></Val>
+          <Val><![CDATA[(C) Microsoft Corporation. 著作權所有，並保留一切權利。]]></Val>
         </Tgt>
       </Str>
       <Disp Icon="Str" />

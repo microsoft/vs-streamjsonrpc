@@ -152,7 +152,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC argument with name "{0}" and position {1} to type "{2}" failed: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Deserializace argumentu JSON-RPC s "{0}" názvu a pozicí {1} na typ "{2}" se nezdařila: {3}]]></Val>
+            <Val><![CDATA[Deserializace argumentu JSON-RPC s názvem "{0}" a {1} pozice na typ "{2}" se nezdařila: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -161,7 +161,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC result to type {0} failed with {1}: {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Deserializace výsledku JSON-RPC na typ {0} selhala s {1}: {2}]]></Val>
+            <Val><![CDATA[Deserializace výsledku JSON-RPC na typ {0} se nezdařila s {1}: {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -359,7 +359,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameter(s) (excluding any CancellationToken): {1}, but the request supplies {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} parametry (kromě jakéhokoli CancellationTokenu): {1}, ale žádost poskytuje {2}]]></Val>
+            <Val><![CDATA[{0} parametry (kromě všech CancellationToken): {1}, ale požadavek poskytuje {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -659,7 +659,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Text encoding is not supported because the formatter "{0}" does not implement "{1}".]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Kódování textu není podporováno, protože formátovací modul "{0}" neimplementuje "{1}".]]></Val>
+            <Val><![CDATA[Kódování textu není podporováno, protože formátovací "{0}" neimplementuje "{1}".]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -686,7 +686,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to find method '{0}/{1}' on {2} for the following reasons: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nepovedlo se najít metodu {0}/{1} na {2} z následujících důvodů: {3}]]></Val>
+            <Val><![CDATA[Metodu {0}/{1} nelze v {2} najít z následujících důvodů: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nepodporovaný typ obslužné rutiny události na "{0}" Jsou podporovány pouze<T> EventHandler a EventHandler.]]></Val>
+            <Val><![CDATA[Nepodporovaný typ obslužné rutiny události na "{0}". Podporovány jsou pouze<T> EventHandler a EventHandler.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -785,7 +785,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported JSON-RPC protocol version {0}. The supported protocol versions are: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nepodporovaná verze protokolu JSON-RPC {0}. Podporované verze protokolu: {1}]]></Val>
+            <Val><![CDATA[Nepodporovaná verze protokolu JSON-RPC {0}. Podporované verze protokolů jsou: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

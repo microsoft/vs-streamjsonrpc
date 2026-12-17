@@ -332,7 +332,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This tracked object cannot be included in a notification. Only messages including an "id" property are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Impossibile includere l'oggetto verificato in una notifica. Sono supportati solo i messaggi che includono una proprietà "id".]]></Val>
+            <Val><![CDATA[Impossibile includere l'oggetto rilevato in una notifica. Sono supportati solo i messaggi che includono una proprietà "id".]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -440,7 +440,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Parameter is not in the form of a single object]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Il parametro non è nel formato di un singolo oggetto]]></Val>
+            <Val><![CDATA[Il parametro non è sotto forma di un singolo oggetto]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -659,7 +659,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Text encoding is not supported because the formatter "{0}" does not implement "{1}".]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[La codifica del testo non è supportata perché il formattatore "{0}" non implementa "{1}".]]></Val>
+            <Val><![CDATA[La codifica del testo non è supportata perché il "{0}" del formattatore non implementa "{1}".]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -677,7 +677,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The length of this list must equal the length of the arguments list.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[La lunghezza dell'elenco deve essere uguale alla lunghezza dell'elenco di argomenti.]]></Val>
+            <Val><![CDATA[La lunghezza dell'elenco deve essere uguale a quella dell'elenco degli argomenti.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -713,7 +713,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A response was received without a request having been sent.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[È stata ricevuta una risposta senza che fosse stata inviata una richiesta.]]></Val>
+            <Val><![CDATA[È stata ricevuta una risposta senza che sia stata inviata una richiesta.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -740,7 +740,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to recognize incoming message as one the JSON-RPC 2.0 defined message types.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Non è possibile riconoscere il messaggio in arrivo come uno dei tipi di messaggio definiti in JSON-RPC 2.0.]]></Val>
+            <Val><![CDATA[Non è possibile riconoscere il messaggio in arrivo come uno dei tipi di messaggio definiti da JSON-RPC 2.0.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tipo di gestore eventi non supportato su "{0}". Sono supportate solo le<T> EventHandler e EventHandler.]]></Val>
+            <Val><![CDATA[Tipo di gestore eventi non supportato in "{0}". Sono supportati solo i<T> EventHandler e EventHandler.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -785,7 +785,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported JSON-RPC protocol version {0}. The supported protocol versions are: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Versione del protocollo JSON-RPC non supportata {0}. Le versioni del protocollo supportate sono: {1}]]></Val>
+            <Val><![CDATA[Versione {0} del protocollo JSON-RPC non supportata. Le versioni del protocollo supportate sono: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -794,7 +794,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Method "{0}" has unsupported return type "{1}". Only Task-returning methods are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Il "{0}" del metodo contiene un tipo restituito non supportato "{1}". Sono supportati solo i metodi che restituiscono Task.]]></Val>
+            <Val><![CDATA[Il tipo restituito "{1}" del metodo "{0}" non è supportato. Sono supportati solo i metodi che restituiscono Task.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

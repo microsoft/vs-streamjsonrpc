@@ -62,7 +62,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This cannot be done after GetAsyncEnumerator has already been called.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Dieser Vorgang kann nicht ausgeführt werden, nachdem GetAsyncEnumerator bereits aufgerufen wurde.]]></Val>
+            <Val><![CDATA[Dies ist nicht möglich, nachdem GetAsyncEnumerator bereits aufgerufen wurde.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -89,7 +89,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A method with the same name and equivalent parameters has already been registered.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Eine Methode mit demselben Namen und äquivalenten Parametern wurde bereits registriert.]]></Val>
+            <Val><![CDATA[Eine Methode mit demselben Namen und den gleichen Parametern wurde bereits registriert.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -98,7 +98,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The JSON-RPC connection with the remote party was lost before the request could complete.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Die JSON-RPC-Verbindung mit der Remotepartei wurde unterbrochen, bevor die Anforderung abgeschlossen werden konnte.]]></Val>
+            <Val><![CDATA[Die JSON-RPC-Verbindung mit der Gegenseite ging verloren, bevor die Anforderung abgeschlossen werden konnte.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -116,7 +116,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This enumeration has already prefetched elements once.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Diese Enumeration hat elemente bereits einmal vorab abgerufen.]]></Val>
+            <Val><![CDATA[Diese Enumeration hat zuvor bereits Elemente vorab abgerufen.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -152,7 +152,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC argument with name "{0}" and position {1} to type "{2}" failed: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Fehler beim Deserialisieren des JSON-RPC-Arguments mit dem Namen "{0}" und der Position {1} in den Typ "{2}": {3}]]></Val>
+            <Val><![CDATA[Das Deserialisieren des JSON-RPC-Arguments mit dem Namen „{0}“ und der Position {1} in den Typ „{2}“ ist fehlgeschlagen: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -161,7 +161,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC result to type {0} failed with {1}: {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Fehler beim Deserialisieren des JSON-RPC-Ergebnisses in den Typ {0}. {1}: {2}]]></Val>
+            <Val><![CDATA[Das Deserialisieren des JSON-RPC-Ergebnisses in den Typ {0} ist mit {1} fehlgeschlagen: {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -170,7 +170,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A fatal exception was thrown from the server method {0}: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Schwerwiegende Ausnahme von der Servermethode {0}: {1}]]></Val>
+            <Val><![CDATA[Von der Servermethode wurde eine schwerwiegende Ausnahme ausgelöst {0}: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -179,7 +179,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The buffer is empty. Call the async method to fill it first.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Der Puffer ist leer. Rufen Sie die asynchrone Methode auf, um sie zuerst auszufüllen.]]></Val>
+            <Val><![CDATA[Der Puffer ist leer. Rufen Sie die asynchrone Methode auf, um ihn zuerst mit Daten aufzufüllen.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -188,7 +188,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to cast given Type to IProgress<T>]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Der angegebene Typ kann nicht in "IProgress"<T> umgewandelt werden.]]></Val>
+            <Val><![CDATA[Der angegebene Typ kann nicht in IProgress<T> umgewandelt werden.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -215,7 +215,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The configuration is locked because this formatter has already been associated with a JsonRpc instance.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Die Konfiguration ist gesperrt, da dieser Formatierer bereits einem JsonRpc-instance zugeordnet wurde.]]></Val>
+            <Val><![CDATA[Die Konfiguration ist gesperrt, weil dieser Formatierer bereits einer JsonRpc-Instanz zugeordnet wurde.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -224,7 +224,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Failed parsing Content-Length header into a positive integer.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Fehler beim Analysieren Content-Length Headers in eine positive ganze Zahl.]]></Val>
+            <Val><![CDATA[Fehler beim Analysieren des Content-Length-Headers in einen positiven Integerwert.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -260,7 +260,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed after listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Dieser Vorgang ist nicht zulässig, nachdem das Abhören auf Nachrichten gestartet wurde.]]></Val>
+            <Val><![CDATA[Dieser Vorgang ist nicht zulässig, nachdem das Lauschen auf Nachrichten gestartet wurde.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -269,7 +269,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed before listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Dieser Vorgang ist nicht zulässig, bevor das Abhören auf Nachrichten gestartet wurde.]]></Val>
+            <Val><![CDATA[Dieser Vorgang ist unzulässig, bevor das Lauschen auf Nachrichten gestartet wurde.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -359,7 +359,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameter(s) (excluding any CancellationToken): {1}, but the request supplies {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} Parameter (mit Ausnahme von CancellationToken): {1}, die Anforderung enthält jedoch {2}]]></Val>
+            <Val><![CDATA[{0} Parameter (ausgenommen CancellationToken): {1}, aber die Anforderung liefert {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -377,7 +377,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Listening must be started first.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Das Lauschen muss zuerst gestartet werden.]]></Val>
+            <Val><![CDATA[Zunächst muss das Lauschen gestartet werden.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -404,7 +404,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A non-negative integer is required.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Eine nicht negative ganze Zahl ist erforderlich.]]></Val>
+            <Val><![CDATA[Ein nicht negativer Integerwert ist erforderlich.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -413,7 +413,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Out of band streams/pipes are not supported in this configuration. Have you set a MultiplexingStream on the formatter?]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Out-of-Band-Streams/Pipes werden in dieser Konfiguration nicht unterstützt. Haben Sie einen MultiplexingStream für den Formatierer festgelegt?]]></Val>
+            <Val><![CDATA[Out-of-Band-Streams/-Pipes werden in dieser Konfiguration nicht unterstützt. Haben Sie einen MultiplexingStream für den Formatierer festgelegt?]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -440,7 +440,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Parameter is not in the form of a single object]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Der Parameter weist nicht das Format eines einzelnen Objekts auf.]]></Val>
+            <Val><![CDATA[Der Parameter liegt nicht im Format eines einzelnen Objekts vor.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -458,7 +458,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A positive integer is required.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Eine positive ganze Zahl ist erforderlich.]]></Val>
+            <Val><![CDATA[Ein positiver Integerwert ist erforderlich.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -494,7 +494,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Relay connection has already been established.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Die Relayverbindung wurde bereits hergestellt.]]></Val>
+            <Val><![CDATA[Die Relayverbindung wurde bereits eingerichtet.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -503,7 +503,7 @@
         <Str Cat="Text">
           <Val><![CDATA[An argument was not supplied for a required parameter.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Für einen erforderlichen Parameter wurde kein Argument angegeben.]]></Val>
+            <Val><![CDATA[Für einen erforderlichen Parameter wurde ein Argument nicht angegeben.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -578,7 +578,7 @@
         <Str Cat="Text">
           <Val><![CDATA[No method by the name '{0}' is found.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Es wurde keine Methode mit dem Namen '{0}' gefunden.]]></Val>
+            <Val><![CDATA[Es wurde keine Methode mit dem Namen „{0}“ gefunden.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -614,7 +614,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The stream must be writeable.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Der Datenstrom muss schreibbar sein.]]></Val>
+            <Val><![CDATA[In den Datenstrom muss geschrieben werden können.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -623,7 +623,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The {0} and {1} parameters exceed length of array.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Die Parameter {0} und {1} überschreiten die Arraylänge.]]></Val>
+            <Val><![CDATA[Die Parameter {0} und {1} überschreiten die Länge des Arrays.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -632,7 +632,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A target object should be supplied if and only if the method is not static.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Ein Zielobjekt sollte angegeben werden, wenn die Methode nicht statisch ist.]]></Val>
+            <Val><![CDATA[Ein Zielobjekt darf nur angegeben werden, wenn die Methode nicht statisch ist.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -713,7 +713,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A response was received without a request having been sent.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Eine Antwort wurde empfangen, ohne dass eine Anforderung gesendet wurde.]]></Val>
+            <Val><![CDATA[Es wurde eine Antwort empfangen, ohne dass eine Anforderung gesendet wurde.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -722,7 +722,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unexpected token '{0}' while parsing header.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Unerwartetes Token '{0}' beim Analysieren des Headers.]]></Val>
+            <Val><![CDATA[Unerwartetes Token „{0}“ beim Analysieren des Headers.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -740,7 +740,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to recognize incoming message as one the JSON-RPC 2.0 defined message types.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Eingehende Nachrichten können nicht als einer der JSON-RPC 2.0-definierten Nachrichtentypen erkannt werden.]]></Val>
+            <Val><![CDATA[Die eingehende Nachricht wurde nicht als einer der definierten JSON-RPC 2.0-Nachrichtentypen erkannt.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -749,7 +749,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Incoming JSON-RPC message did not conform to a recognized pattern.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Die eingehende JSON-RPC-Nachricht entsprach keinem erkannten Muster.]]></Val>
+            <Val><![CDATA[Die eingehende JSON-RPC-Nachricht entsprach keinem bekannten Muster.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nicht unterstützter Ereignishandlertyp für "{0}". Es werden nur EventHandler und EventHandler<T> unterstützt.]]></Val>
+            <Val><![CDATA[Nicht unterstützter Ereignishandlertyp auf "{0}". Nur EventHandler und EventHandler<T> werden unterstützt.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -794,7 +794,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Method "{0}" has unsupported return type "{1}". Only Task-returning methods are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Die Methode "{0}" hat einen nicht unterstützten Rückgabetyp "{1}". Es werden nur Methoden unterstützt, die Aufgaben zurückgeben.]]></Val>
+            <Val><![CDATA[Die Methode „{0}“ weist den nicht unterstützten Rückgabetyp „{1}“ auf. Es werden nur Methoden unterstützt, die Tasks zurückgeben.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

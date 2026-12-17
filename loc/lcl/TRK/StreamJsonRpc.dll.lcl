@@ -152,7 +152,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC argument with name "{0}" and position {1} to type "{2}" failed: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Adı ve konumu "{0}" türüne {1} JSON-RPC "{2}" seri durumdan çıkarılamadı: {3}]]></Val>
+            <Val><![CDATA[Adı "{0}" ve konumu {1} olan JSON-RPC bağımsız değişkeni "{2}" türüne göre seri durumdan çıkarılamadı: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -260,7 +260,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed after listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[İletileri dinledikten sonra bu işleme izin verilmez.]]></Val>
+            <Val><![CDATA[İletileri dinleme işlemi başladıktan sonra bu işleme izin verilmez.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -332,7 +332,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This tracked object cannot be included in a notification. Only messages including an "id" property are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Bu izlenen nesne bildirime eklenemez. Yalnızca "id" özelliği içeren iletiler desteklenir.]]></Val>
+            <Val><![CDATA[Bu izlenen nesne bir bildirime dahil edilemez. Yalnızca "id" özelliğini içeren iletiler desteklenir.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -359,7 +359,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameter(s) (excluding any CancellationToken): {1}, but the request supplies {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} parametreleri (CancellationToken hariç): {1}, ancak istek {2}]]></Val>
+            <Val><![CDATA[{0} parametre (herhangi bir CancellationToken hariç): {1}, ancak istekte {2} sağlanıyor]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -578,7 +578,7 @@
         <Str Cat="Text">
           <Val><![CDATA[No method by the name '{0}' is found.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Bu ada sahip bir '{0}' bulunamadı.]]></Val>
+            <Val><![CDATA['{0}' adında bir yöntem bulunamadı.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -659,7 +659,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Text encoding is not supported because the formatter "{0}" does not implement "{1}".]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Metin kodlaması, biçimlendirici "{0}" uygulamadığından "{1}".]]></Val>
+            <Val><![CDATA[Biçimlendirici "{0}" "{1}" uygulamadığından metin kodlaması desteklenmiyor.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Olay günlüğünde desteklenmeyen olay "{0}". Yalnızca EventHandler ve EventHandler<T> desteklenir.]]></Val>
+            <Val><![CDATA["{0}" üzerinde desteklenmeyen olay işleyicisi türü. Yalnızca EventHandler ve EventHandler<T> desteklenir.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -785,7 +785,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported JSON-RPC protocol version {0}. The supported protocol versions are: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Desteklenmeyen JSON-RPC protokol sürümü {0}. Desteklenen protokol sürümleri: {1}]]></Val>
+            <Val><![CDATA[Desteklenmeyen JSON-RPC protokolü sürümü {0}. Desteklenen protokol sürümleri şunlardır: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -794,7 +794,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Method "{0}" has unsupported return type "{1}". Only Task-returning methods are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Yöntem "{0}" desteklenmeyen dönüş türü türüne sahip "{1}". Yalnızca Görev döndüren yöntemler desteklenir.]]></Val>
+            <Val><![CDATA["{0}" yöntemi desteklenmeyen dönüş türü "{1}" içeriyor. Yalnızca Task döndüren yöntemler desteklenir.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />

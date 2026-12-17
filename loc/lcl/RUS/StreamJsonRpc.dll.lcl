@@ -152,7 +152,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC argument with name "{0}" and position {1} to type "{2}" failed: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Не удалось десериализовать аргумент JSON-RPC с именем "{0}" и позицией {1} тип "{2}": {3}]]></Val>
+            <Val><![CDATA[Не удалось десериализовать аргумент JSON-RPC с именем "{0}" и положением {1} к типу "{2}": {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -359,7 +359,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameter(s) (excluding any CancellationToken): {1}, but the request supplies {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} параметры (за исключением всех CancellationToken): {1}, но запрос {2}]]></Val>
+            <Val><![CDATA[{0} параметров (за исключением любых CancellationToken): {1}, но запрос предоставляет {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -578,7 +578,7 @@
         <Str Cat="Text">
           <Val><![CDATA[No method by the name '{0}' is found.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Метод по имени '{0}' не найден.]]></Val>
+            <Val><![CDATA[Метод с именем '{0}' не найден.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -623,7 +623,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The {0} and {1} parameters exceed length of array.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Длина {0} и {1} превышает длину массива.]]></Val>
+            <Val><![CDATA[Параметры {0} и {1} превышают длину массива.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -659,7 +659,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Text encoding is not supported because the formatter "{0}" does not implement "{1}".]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Кодировка текста не поддерживается, так как "{0}" форматировщик не реализует "{1}".]]></Val>
+            <Val><![CDATA[Кодировка текста не поддерживается, так как модуль форматирования "{0}" не реализует "{1}".]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -686,7 +686,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to find method '{0}/{1}' on {2} for the following reasons: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Не удалось найти метод "{0}/{1}" {2} по следующим причинам: {3}]]></Val>
+            <Val><![CDATA[Не удалось найти метод "{0}/{1}" в {2} по следующим причинам: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Неподдерживаемый тип обработчика событий на "{0}". Поддерживаются только<T> EventHandler и EventHandler.]]></Val>
+            <Val><![CDATA[Неподдерживаемый тип обработчика событий в "{0}". Поддерживаются только EventHandler и EventHandler<T>.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -794,7 +794,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Method "{0}" has unsupported return type "{1}". Only Task-returning methods are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Метод "{0}" имеет неподдерживаемый тип возвращаемого "{1}". Поддерживаются только методы, возвращаемые задачами.]]></Val>
+            <Val><![CDATA[Метод "{0}" имеет неподдерживаемый тип возвращаемого значения "{1}". Поддерживаются только методы, возвращающие задачи.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -834,7 +834,7 @@
       <Str Cat="Text">
         <Val><![CDATA[Microsoft]]></Val>
         <Tgt Cat="Text" Stat="Loc" Orig="New">
-          <Val><![CDATA[Майкрософт]]></Val>
+          <Val><![CDATA[Microsoft]]></Val>
         </Tgt>
       </Str>
       <Disp Icon="Str" />

@@ -161,7 +161,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC result to type {0} failed with {1}: {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{1} {2} JSON-RPC 결과를 형식 {0} 역직렬화하지 못했습니다.]]></Val>
+            <Val><![CDATA[JSON-RPC 결과를 {0} 형식으로 역직렬화하지 못했습니다. {1}: {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -170,7 +170,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A fatal exception was thrown from the server method {0}: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[서버 메서드 {0} 예외가 발생했습니다. {1}]]></Val>
+            <Val><![CDATA[서버 메서드 {0}에서 예외가 throw되었습니다. {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -260,7 +260,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed after listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[메시지 수신 대기가 시작된 후에는 이 작업이 허용되지 않습니다.]]></Val>
+            <Val><![CDATA[메시지 수신이 시작된 후에는 이 작업이 허용되지 않습니다.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -269,7 +269,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed before listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[메시지 수신 대기가 시작되기 전에는 이 작업이 허용되지 않습니다.]]></Val>
+            <Val><![CDATA[메시지 수신이 시작되기 전에는 이 작업이 허용되지 않습니다.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -332,7 +332,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This tracked object cannot be included in a notification. Only messages including an "id" property are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[이 추적된 개체는 알림에 포함될 수 없습니다. "id" 속성을 포함한 메시지만 지원됩니다.]]></Val>
+            <Val><![CDATA[이 추적된 개체를 알림에 포함할 수 없습니다. "id" 속성이 포함된 메시지만 지원됩니다.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -368,7 +368,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameters are not compatible with the arguments provided in the request.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} 매개 변수는 요청에 제공된 인수와 호환되지 않습니다.]]></Val>
+            <Val><![CDATA[{0} 매개 변수가 요청에 제공된 인수와 호환되지 않습니다.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -686,7 +686,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to find method '{0}/{1}' on {2} for the following reasons: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[다음과 같은 이유로 {2} '{0}/{1}' 메서드를 찾을 수 없습니다. {3}]]></Val>
+            <Val><![CDATA[다음 이유로 인해 {2}에서 '{0}/{1}' 메서드를 찾을 수 없습니다. {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA["{0}" 지원되지 않는 이벤트 처리기 형식입니다. EventHandler 및 EventHandler<T> 지원됩니다.]]></Val>
+            <Val><![CDATA["{0}"에서 지원되지 않는 이벤트 처리기 유형입니다. EventHandler 및 EventHandler<T>만 지원됩니다.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -785,7 +785,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported JSON-RPC protocol version {0}. The supported protocol versions are: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[지원되지 않는 JSON-RPC 프로토콜 버전이 {0}. 지원되는 프로토콜 버전은 다음과 같습니다. {1}]]></Val>
+            <Val><![CDATA[지원되지 않는 JSON-RPC 프로토콜 버전 {0}입니다. 지원되는 프로토콜 버전: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
