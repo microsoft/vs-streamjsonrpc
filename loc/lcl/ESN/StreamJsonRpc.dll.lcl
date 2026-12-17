@@ -152,7 +152,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC argument with name "{0}" and position {1} to type "{2}" failed: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Error al deserializar el argumento JSON-RPC con el nombre "{0}" y la posición {1} al tipo "{2}": {3}]]></Val>
+            <Val><![CDATA[Error al deserializar el argumento JSON-RPC con "{0}" de nombre y posición {1} para escribir "{2}": {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -161,7 +161,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC result to type {0} failed with {1}: {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Error al deserializar el resultado de JSON-RPC al tipo {0} con {1}: {2}]]></Val>
+            <Val><![CDATA[Error al deserializar el resultado de JSON-RPC en el tipo {0} con {1}: {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -224,7 +224,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Failed parsing Content-Length header into a positive integer.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[No se pudo analizar Content-Length encabezado en un entero positivo.]]></Val>
+            <Val><![CDATA[Error al analizar Content-Length encabezado en un entero positivo.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -260,7 +260,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed after listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[No se permite esta operación después de iniciar la escucha de mensajes.]]></Val>
+            <Val><![CDATA[Esta operación no se permite una vez iniciada la escucha de mensajes.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -341,7 +341,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This tracked object should not be part of any response or notification.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Este objeto con seguimiento no debe formar parte de ninguna respuesta ni notificación.]]></Val>
+            <Val><![CDATA[Este objeto controlado no debe formar parte de ninguna respuesta o notificación.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -413,7 +413,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Out of band streams/pipes are not supported in this configuration. Have you set a MultiplexingStream on the formatter?]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Esta configuración no admite secuencias o canalizaciones fuera de banda. ¿Ha establecido una MultiplexingStream en el formateador?]]></Val>
+            <Val><![CDATA[No se admiten las secuencias o canalizaciones fuera de banda en esta configuración. ¿Ha establecido un MultiplexingStream en el formateador?]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -713,7 +713,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A response was received without a request having been sent.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Se recibió una respuesta sin que se enviara ninguna solicitud.]]></Val>
+            <Val><![CDATA[Se recibió una respuesta sin que se hubiera enviado una solicitud.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tipo de controlador de eventos no admitido en "{0}". Solo se admiten los<T> EventHandler y EventHandler.]]></Val>
+            <Val><![CDATA[Tipo de controlador de eventos no admitido en "{0}". Sólo se admiten los<T> EventHandler y EventHandler.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -785,7 +785,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported JSON-RPC protocol version {0}. The supported protocol versions are: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Versión de protocolo JSON-RPC no admitida {0}. Las versiones de protocolo admitidas son: {1}]]></Val>
+            <Val><![CDATA[Versión del protocolo JSON-RPC no admitida {0}. Las versiones de protocolo admitidas son: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -794,7 +794,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Method "{0}" has unsupported return type "{1}". Only Task-returning methods are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[El método "{0}" tiene un tipo de valor devuelto "{1}" no admitido. Solo se admiten métodos que devuelvan tareas.]]></Val>
+            <Val><![CDATA[El método "{0}" tiene un tipo de valor devuelto no admitido "{1}". Solo se admiten métodos de devolución de tareas.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -858,7 +858,7 @@
       <Str Cat="Text">
         <Val><![CDATA[© Microsoft Corporation. All rights reserved.]]></Val>
         <Tgt Cat="Text" Stat="Loc" Orig="New">
-          <Val><![CDATA[© Microsoft Corporation. Reservados todos los derechos.]]></Val>
+          <Val><![CDATA[© Microsoft Corporation. Todos los derechos reservados.]]></Val>
         </Tgt>
       </Str>
       <Disp Icon="Str" />

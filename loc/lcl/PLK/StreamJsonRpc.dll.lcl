@@ -152,7 +152,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC argument with name "{0}" and position {1} to type "{2}" failed: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Deserializowanie argumentu JSON-RPC z nazwą "{0}" i {1} pozycji do typu "{2}" nie powiodło się: {3}]]></Val>
+            <Val><![CDATA[Deserializacja argumentu JSON-RPC o nazwie "{0}" i pozycji {1} do typu "{2}" nie powiodła się: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -161,7 +161,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC result to type {0} failed with {1}: {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Deserializowanie wyniku JSON-RPC do typu {0} nie powiodło się. {1}: {2}]]></Val>
+            <Val><![CDATA[Deserializacja wyniku JSON-RPC do typu {0} nie powiodła się z {1}: {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -233,7 +233,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The size of the message header exceeds the maximum supported size.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Rozmiar nagłówka wiadomości przekracza maksymalny obsługiwany rozmiar.]]></Val>
+            <Val><![CDATA[Rozmiar nagłówka komunikatu przekracza maksymalny obsługiwany rozmiar.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -332,7 +332,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This tracked object cannot be included in a notification. Only messages including an "id" property are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tego śledzonego obiektu nie można uwzględnić w powiadomieniu. Obsługiwane są tylko komunikaty zawierające właściwość "id".]]></Val>
+            <Val><![CDATA[Nie można uwzględnić śledzonego obiektu w powiadomieniu. Obsługiwane są tylko komunikaty zawierające właściwość "id".]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -359,7 +359,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameter(s) (excluding any CancellationToken): {1}, but the request supplies {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} parametrów (bez tokenu CancellationToken): {1}, ale żądanie dostarcza {2}]]></Val>
+            <Val><![CDATA[{0} parametrów (z wyjątkiem wszystkich tokenów CancellationToken): {1}, ale żądanie dostarcza {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -368,7 +368,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameters are not compatible with the arguments provided in the request.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[parametry {0} nie są zgodne z argumentami podanymi w żądaniu.]]></Val>
+            <Val><![CDATA[{0} parametry są niezgodne z argumentami podanymi w żądaniu.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -659,7 +659,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Text encoding is not supported because the formatter "{0}" does not implement "{1}".]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Kodowanie tekstu nie jest obsługiwane, ponieważ "{0}" formatowania nie implementuje "{1}".]]></Val>
+            <Val><![CDATA[Kodowanie tekstu nie jest obsługiwane, ponieważ "{0}" formatera nie implementuje "{1}".]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -713,7 +713,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A response was received without a request having been sent.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Odebrano odpowiedź bez wysłania żądania.]]></Val>
+            <Val><![CDATA[Odebrano odpowiedź, ale nie wysłano żądania.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nieobsługiwany typ programu obsługi zdarzeń w "{0}". Obsługiwane są tylko<T> EventHandler i EventHandler.]]></Val>
+            <Val><![CDATA[Nieobsługiwany typ procedury obsługi zdarzeń w "{0}". Obsługiwane są tylko<T> EventHandler i EventHandler.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -794,7 +794,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Method "{0}" has unsupported return type "{1}". Only Task-returning methods are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA["{0}" metody ma nieobsługiwany typ zwracany "{1}". Obsługiwane są tylko metody zwracające zadania.]]></Val>
+            <Val><![CDATA[Metoda "{0}" ma nieobsługiwany zwracany typ "{1}". Obsługiwane są tylko metody zwracające zadania.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
