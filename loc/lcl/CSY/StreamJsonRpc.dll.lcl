@@ -62,7 +62,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This cannot be done after GetAsyncEnumerator has already been called.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tuto akci nelze provést, pokud již byla volána metoda GetAsyncEnumerator.]]></Val>
+            <Val><![CDATA[Když už se zavolala metoda GetAsyncEnumerator, není možné to provést.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -98,7 +98,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The JSON-RPC connection with the remote party was lost before the request could complete.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Připojení JSON-RPC se vzdálenou stranou bylo ztraceno před dokončením požadavku.]]></Val>
+            <Val><![CDATA[Připojení JSON-RPC se vzdálenou stranou bylo ztraceno, ještě než se žádost mohla dokončit.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -116,7 +116,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This enumeration has already prefetched elements once.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tento výčet již jednou předběžně načetl elementy.]]></Val>
+            <Val><![CDATA[Tento výčet už někdy prvky předběžně načetl.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -125,7 +125,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The value {0} is not among the recognized or supported members of the enum type.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Hodnota {0} nepatří mezi rozpoznané nebo podporované členy typu výčtu.]]></Val>
+            <Val><![CDATA[Hodnota {0} nepatří mezi rozpoznané nebo podporované členy výčtového typu.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -152,7 +152,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC argument with name "{0}" and position {1} to type "{2}" failed: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Deserializace argumentu JSON-RPC s "{0}" názvu a pozicí {1} na typ "{2}" se nezdařila: {3}]]></Val>
+            <Val><![CDATA[Deserializace argumentu JSON-RPC s názvem "{0}" a {1} pozice na typ "{2}" se nezdařila: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -161,7 +161,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Deserializing JSON-RPC result to type {0} failed with {1}: {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Deserializace výsledku JSON-RPC na typ {0} selhala s {1}: {2}]]></Val>
+            <Val><![CDATA[Deserializace výsledku JSON-RPC na typ {0} se nezdařila s {1}: {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -170,7 +170,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A fatal exception was thrown from the server method {0}: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Z metody serveru {0} došlo k závažné výjimce: {1}]]></Val>
+            <Val><![CDATA[Serverová metoda {0} vyvolala závažnou výjimku: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -179,7 +179,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The buffer is empty. Call the async method to fill it first.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Vyrovnávací paměť je prázdná. Pokud chcete nejdříve vyplnit asynchronní metodu, zavolejte ji.]]></Val>
+            <Val><![CDATA[Vyrovnávací paměť je prázdná. Nejdříve ji naplňte, a to zavoláním asynchronní metody.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -188,7 +188,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to cast given Type to IProgress<T>]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Daný typ nelze přetypovat na<T> IProgress.]]></Val>
+            <Val><![CDATA[Daný typ nejde přetypovat na IProgress<T>]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -215,7 +215,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The configuration is locked because this formatter has already been associated with a JsonRpc instance.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Konfigurace je uzamčena, protože tento formátovací modul již byl přidružen k instanci JsonRpc.]]></Val>
+            <Val><![CDATA[Konfigurace je zamknutá, protože tento formátovací modul už je přidružený k instanci JsonRpc.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -224,7 +224,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Failed parsing Content-Length header into a positive integer.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Analýza hlavičky Content-Length na kladné celé číslo se nezdařila.]]></Val>
+            <Val><![CDATA[Selhalo zparsování hlavičky Content-Length na kladné celé číslo.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -260,7 +260,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed after listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tato operace není povolena po zahájení naslouchání zprávám.]]></Val>
+            <Val><![CDATA[Po zahájení naslouchání zprávám není tato operace povolená.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -269,7 +269,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This operation is not allowed before listening for messages has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tato operace není povolena před zahájením naslouchání zpráv.]]></Val>
+            <Val><![CDATA[Před zahájením naslouchání zprávám není tato operace povolená.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -332,7 +332,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This tracked object cannot be included in a notification. Only messages including an "id" property are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tento sledovaný objekt nelze zahrnout do oznámení. Podporují se jen zprávy, které zahrnují vlastnost id.]]></Val>
+            <Val><![CDATA[Tento sledovaný objekt se nedá zahrnout do oznámení. Podporují se jen zprávy, které mají vlastnost id.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -341,7 +341,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This tracked object should not be part of any response or notification.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tento sledovaný objekt by neměl být součástí žádné odpovědi ani oznámení.]]></Val>
+            <Val><![CDATA[Tento sledovaný objekt by neměl být součástí žádné odpovědi nebo oznámení.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -350,7 +350,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} has ref or out parameter(s), which is not supported]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} obsahuje parametry ref nebo out, což se nepodporuje.]]></Val>
+            <Val><![CDATA[{0} má parametry ref nebo out, což se nepodporuje]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -359,7 +359,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameter(s) (excluding any CancellationToken): {1}, but the request supplies {2}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} parametry (kromě jakéhokoli CancellationTokenu): {1}, ale žádost poskytuje {2}]]></Val>
+            <Val><![CDATA[{0} parametry (kromě všech CancellationToken): {1}, ale požadavek poskytuje {2}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -368,7 +368,7 @@
         <Str Cat="Text">
           <Val><![CDATA[{0} parameters are not compatible with the arguments provided in the request.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[{0} parametry nejsou kompatibilní s argumenty zadanými v požadavku.]]></Val>
+            <Val><![CDATA[{0}: Parametry nejsou kompatibilní s argumenty zadanými v požadavku.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -377,7 +377,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Listening must be started first.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nejprve musí být spuštěno naslouchání.]]></Val>
+            <Val><![CDATA[Nejdříve je potřeba spustit naslouchání.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -386,7 +386,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This cannot be done after listening has started.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Toto nelze provést po spuštění naslouchání.]]></Val>
+            <Val><![CDATA[Tuto akci nejde provést po spuštění naslouchání.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -404,7 +404,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A non-negative integer is required.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Je požadováno nezáporné celé číslo.]]></Val>
+            <Val><![CDATA[Je vyžadováno nezáporné celé číslo.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -413,7 +413,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Out of band streams/pipes are not supported in this configuration. Have you set a MultiplexingStream on the formatter?]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Vzdálené datové proudy nebo kanály nejsou v této konfiguraci podporovány. Nastavili jste ve formátovacím modulu MultiplexingStream?]]></Val>
+            <Val><![CDATA[Proudy nebo kanály mimo pásmo nejsou v této konfiguraci podporované. Nastavili jste ve formátovacím modulu MultiplexingStream?]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -440,7 +440,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Parameter is not in the form of a single object]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Parametr nemá tvar jednoho objektu.]]></Val>
+            <Val><![CDATA[Parametr není ve formě jednoho objektu]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -449,7 +449,7 @@
         <Str Cat="Text">
           <Val><![CDATA[JSON-RPC 1.0 does not support named arguments (parameters passed within an object). Use positional arguments (parameter arrays) or set protocol version to 2.0.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[JSON-RPC 1.0 nepodporuje pojmenované argumenty (parametry předané v rámci objektu). Použijte poziční argumenty (pole parametrů) nebo nastavte verzi protokolu na 2.0.]]></Val>
+            <Val><![CDATA[JSON-RPC 1.0 nepodporuje pojmenované argumenty (parametry předané v objektu). Použijte poziční argumenty (pole parametrů) nebo nastavte verzi protokolu na 2.0.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -458,7 +458,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A positive integer is required.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Je požadováno kladné celé číslo.]]></Val>
+            <Val><![CDATA[Je vyžadováno kladné celé číslo.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -494,7 +494,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Relay connection has already been established.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Přenosové připojení již bylo navázáno.]]></Val>
+            <Val><![CDATA[Připojení přenosu již bylo navázáno.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -503,7 +503,7 @@
         <Str Cat="Text">
           <Val><![CDATA[An argument was not supplied for a required parameter.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Pro požadovaný parametr nebyl zadán argument.]]></Val>
+            <Val><![CDATA[Není zadaný argument pro požadovaný parametr.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -530,7 +530,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Failed to serialize the response.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Odpověď se nepodařilo serializovat.]]></Val>
+            <Val><![CDATA[Nepovedlo se serializovat odpověď.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -578,7 +578,7 @@
         <Str Cat="Text">
           <Val><![CDATA[No method by the name '{0}' is found.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nebyla nalezena žádná metoda podle názvu '{0}'.]]></Val>
+            <Val><![CDATA[Metoda s názvem „{0}“ se nenašla.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -596,7 +596,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Stream has been disposed]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Datový proud je vyřazený.]]></Val>
+            <Val><![CDATA[Datový proud je vyřazený]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -614,7 +614,7 @@
         <Str Cat="Text">
           <Val><![CDATA[The stream must be writeable.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Datový proud musí být zapisovatelný.]]></Val>
+            <Val><![CDATA[Do streamu musí být možné zapisovat.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -632,7 +632,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A target object should be supplied if and only if the method is not static.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Cílový objekt by měl být zadán pouze v případě, že metoda není statická.]]></Val>
+            <Val><![CDATA[Cílový objekt by se měl zadat jen a pouze tehdy, pokud metoda není statická.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -659,7 +659,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Text encoding is not supported because the formatter "{0}" does not implement "{1}".]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Kódování textu není podporováno, protože formátovací modul "{0}" neimplementuje "{1}".]]></Val>
+            <Val><![CDATA[Kódování textu není podporováno, protože formátovací "{0}" neimplementuje "{1}".]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -686,7 +686,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to find method '{0}/{1}' on {2} for the following reasons: {3}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nepovedlo se najít metodu {0}/{1} na {2} z následujících důvodů: {3}]]></Val>
+            <Val><![CDATA[Metodu {0}/{1} nelze v {2} najít z následujících důvodů: {3}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -713,7 +713,7 @@
         <Str Cat="Text">
           <Val><![CDATA[A response was received without a request having been sent.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Byla přijata odpověď bez odeslání žádosti.]]></Val>
+            <Val><![CDATA[Přijala se odpověď, aniž by se odeslal nějaký požadavek.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -722,7 +722,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unexpected token '{0}' while parsing header.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Při analýze hlavičky '{0}' neočekávaný token.]]></Val>
+            <Val><![CDATA[Neočekávaný token „{0}“ při analýze hlavičky.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -731,7 +731,7 @@
         <Str Cat="Text">
           <Val><![CDATA[This remote object no longer exists.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Tento vzdálený objekt již neexistuje.]]></Val>
+            <Val><![CDATA[Tento vzdálený objekt neexistuje.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -740,7 +740,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unable to recognize incoming message as one the JSON-RPC 2.0 defined message types.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Příchozí zprávu nejde rozpoznat jako jeden z definovaných typů zpráv JSON-RPC 2.0.]]></Val>
+            <Val><![CDATA[Příchozí zprávu se nepovedlo rozpoznat jako jeden z definovaných typů zpráv JSON-RPC 2.0.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -749,7 +749,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Incoming JSON-RPC message did not conform to a recognized pattern.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Příchozí zpráva JSON-RPC neodpovídala rozpoznanému vzoru.]]></Val>
+            <Val><![CDATA[Příchozí zpráva JSON-RPC se neshoduje s rozpoznávaným vzorkem.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -767,7 +767,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported event handler type on "{0}". Only EventHandler and EventHandler<T> are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nepodporovaný typ obslužné rutiny události na "{0}" Jsou podporovány pouze<T> EventHandler a EventHandler.]]></Val>
+            <Val><![CDATA[Nepodporovaný typ obslužné rutiny události na "{0}". Podporovány jsou pouze<T> EventHandler a EventHandler.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -785,7 +785,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Unsupported JSON-RPC protocol version {0}. The supported protocol versions are: {1}]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Nepodporovaná verze protokolu JSON-RPC {0}. Podporované verze protokolu: {1}]]></Val>
+            <Val><![CDATA[Nepodporovaná verze protokolu JSON-RPC {0}. Podporované verze protokolů jsou: {1}]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -794,7 +794,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Method "{0}" has unsupported return type "{1}". Only Task-returning methods are supported.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA["{0}" metody má nepodporovaný návratový typ "{1}". Podporovány jsou pouze metody vracející úlohu.]]></Val>
+            <Val><![CDATA[Metoda „{0}“ má nepodporovaný návratový typ „{1}“. Jsou podporovány jen metody vracející úlohy.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
@@ -803,7 +803,7 @@
         <Str Cat="Text">
           <Val><![CDATA[Properties are not supported for service interfaces.]]></Val>
           <Tgt Cat="Text" Stat="Loc" Orig="New">
-            <Val><![CDATA[Vlastnosti nejsou pro rozhraní služby podporovány.]]></Val>
+            <Val><![CDATA[Vlastnosti nejsou podporovány u rozhraní služby.]]></Val>
           </Tgt>
         </Str>
         <Disp Icon="Str" />
