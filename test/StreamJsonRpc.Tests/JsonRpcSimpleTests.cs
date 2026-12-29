@@ -35,7 +35,7 @@ public class JsonRpcSimpleTests(ITestOutputHelper logger) : TestBase(logger)
 
         using var listener = new CollectingTraceListener();
         jsonRpc.TraceSource.Listeners.Add(listener);
-        jsonRpc.TraceSource.TraceEvent(TraceEventType.Warning, (int)JsonRpc.TraceEvents.ExceptionNotSerializable);
+        jsonRpc.TraceSource.TraceEvent(TraceEventType.Warning, (int)JsonRpc.TraceEvents.ExceptionNotSerializable, "Test warning");
         Assert.Equal(JsonRpc.TraceEvents.ExceptionNotSerializable, Assert.Single(listener.Ids));
     }
 
