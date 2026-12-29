@@ -256,6 +256,12 @@ public class JsonRpc : IDisposableObservable, IJsonRpcFormatterCallbacks, IJsonR
     {
         Requires.NotNull(messageHandler, nameof(messageHandler));
 
+        // The runtime's default listener can write to syslog on Linux even when the application hasn't opted into tracing.
+        if (this.traceSource.Listeners["Default"] is DefaultTraceListener defaultListener)
+        {
+            this.traceSource.Listeners.Remove(defaultListener);
+        }
+
         this.rpcTargetInfo = new RpcTargetInfo(this);
 
         if (messageHandler.Formatter is IJsonRpcInstanceContainer formatter)
@@ -719,6 +725,10 @@ public class JsonRpc : IDisposableObservable, IJsonRpcFormatterCallbacks, IJsonR
     /// Gets or sets the <see cref="System.Diagnostics.TraceSource"/> used to trace JSON-RPC messages and events.
     /// </summary>
     /// <value>The value can never be null.</value>
+    /// <remarks>
+    /// The default source has no listeners unless configured by the application.
+    /// Add a listener or assign your own trace source to receive trace events.
+    /// </remarks>
     /// <exception cref="ArgumentNullException">Thrown by the setter if a null value is provided.</exception>
     public TraceSource TraceSource
     {
