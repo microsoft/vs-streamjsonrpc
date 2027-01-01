@@ -2,6 +2,7 @@
 // Licensed under the MIT license. See LICENSE file in the project root for full license information.
 
 using System.Diagnostics;
+using Microsoft.VisualStudio.Threading;
 using Nerdbank.Streams;
 
 public class SpecialCaseTests : TestBase
@@ -55,6 +56,77 @@ public class SpecialCaseTests : TestBase
         serverRpc.StartListening();
         int bytesRead = await pair.Item2.ReadAsync(new byte[1], 0, 1, this.TimeoutToken);
         Assert.Equal(0, bytesRead);
+    }
+
+    [Theory]
+    [InlineData(false)]
+    [InlineData(true)]
+    public async Task SendFailureObservesAbandonedResponse(bool sendFailsFirst)
+    {
+        // UnobservedTaskException is process-wide. Tag this response fault so failures from
+        // other requests or concurrently executing tests cannot affect the result.
+        string marker = Guid.NewGuid().ToString();
+        bool unobserved = false;
+        TaskScheduler.UnobservedTaskException += OnUnobserved;
+        try
+        {
+            WeakReference responseFault = await ExerciseRaceAsync();
+            await this.AssertWeakReferenceGetsCollectedAsync(responseFault);
+            GC.WaitForPendingFinalizers();
+            Assert.False(Volatile.Read(ref unobserved));
+        }
+        finally
+        {
+            TaskScheduler.UnobservedTaskException -= OnUnobserved;
+        }
+
+        void OnUnobserved(object? sender, UnobservedTaskExceptionEventArgs args)
+        {
+            if (args.Exception.InnerException is ConnectionLostException ex && ex.Message == marker)
+            {
+                Volatile.Write(ref unobserved, true);
+                args.SetObserved();
+            }
+        }
+
+        async Task<WeakReference> ExerciseRaceAsync()
+        {
+            (Stream local, Stream peer) = FullDuplexStream.CreatePair();
+            using var rpc = new GatedSendRpc(CreateAnyHandler(local));
+            using var resume = new ManualResetEventSlim(!sendFailsFirst);
+            var abandoned = new TaskCompletionSource<bool>(TaskCreationOptions.RunContinuationsAsynchronously);
+            var responseFailure = new ConnectionLostException(marker);
+            rpc.TraceSource.Switch.Level = SourceLevels.Warning;
+            rpc.TraceSource.Listeners.Add(new AbandonmentListener(() =>
+            {
+                abandoned.TrySetResult(true);
+                resume.Wait(this.TimeoutToken);
+                throw responseFailure;
+            }));
+
+            rpc.StartListening();
+            Task request = rpc.InvokeAsync("request");
+            peer.Dispose();
+            try
+            {
+                await abandoned.Task.WithCancellation(this.TimeoutToken);
+                if (!sendFailsFirst)
+                {
+                    await rpc.Completion.WithCancellation(this.TimeoutToken);
+                }
+
+                var writeFailure = new IOException("Send failed");
+                rpc.PendingSend.SetException(writeFailure);
+                Assert.Same(writeFailure, await Assert.ThrowsAsync<IOException>(() => request).WithCancellation(this.TimeoutToken));
+            }
+            finally
+            {
+                resume.Set();
+            }
+
+            await rpc.Completion.WithCancellation(this.TimeoutToken);
+            return new WeakReference(responseFailure);
+        }
     }
 
     private async Task<RemoteInvocationException> ExceptionDetailsSurviveMultipleRpcHopsAsync(ExceptionProcessing exceptionStrategy)
@@ -131,6 +203,24 @@ public class SpecialCaseTests : TestBase
         protected override void Write(JsonRpcMessage content, CancellationToken cancellationToken)
         {
             throw new FileNotFoundException();
+        }
+    }
+
+    private sealed class GatedSendRpc(IJsonRpcMessageHandler handler) : JsonRpc(handler)
+    {
+        internal TaskCompletionSource<bool> PendingSend { get; } = new(TaskCreationOptions.RunContinuationsAsynchronously);
+
+        protected override ValueTask SendAsync(JsonRpcMessage message, CancellationToken cancellationToken) => new(this.PendingSend.Task);
+    }
+
+    private sealed class AbandonmentListener(Action onAbandoned) : DefaultTraceListener
+    {
+        public override void TraceEvent(TraceEventCache? eventCache, string source, TraceEventType eventType, int id, string? format, params object?[]? args)
+        {
+            if (id == (int)JsonRpc.TraceEvents.RequestAbandonedByRemote)
+            {
+                onAbandoned();
+            }
         }
     }
 

@@ -2453,6 +2453,17 @@ public class JsonRpc : IDisposableObservable, IJsonRpcFormatterCallbacks, IJsonR
                         this.resultDispatcherMap.Remove(request.RequestId);
                     }
 
+                    // A disconnect may have captured the dispatcher before we removed it. Observe
+                    // any response fault, even if the dispatcher runs after the send failure.
+                    tcs.Task.ContinueWith(
+                        static response =>
+                        {
+                            _ = response.Exception;
+                        },
+                        CancellationToken.None,
+                        TaskContinuationOptions.OnlyOnFaulted | TaskContinuationOptions.ExecuteSynchronously,
+                        TaskScheduler.Default).Forget();
+
                     throw;
                 }
 
